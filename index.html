@@ -232,12 +232,15 @@
       }
     ];
 
-    // Nạp 4 ảnh bạn gửi và xử lý bỏ ô caro nền giả cho nhân vật nếu có thể
-    function loadCleanSprite(src) {
+    function loadCleanSprite(src, cleanChecker = false) {
       return new Promise((resolve) => {
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = () => {
+          if (!cleanChecker) {
+            resolve({ el: img, ok: true });
+            return;
+          }
           try {
             const off = document.createElement("canvas");
             off.width = img.width;
@@ -247,7 +250,6 @@
             const data = octx.getImageData(0, 0, off.width, off.height);
             const px = data.data;
 
-            // Xóa các ô vuông xám/trắng đặc trưng của nền caro giả quanh viền nhân vật
             for (let i = 0; i < px.length; i += 4) {
               const r = px[i], g = px[i + 1], b = px[i + 2];
               const isNeutral = Math.abs(r - g) <= 6 && Math.abs(g - b) <= 6;
@@ -255,11 +257,10 @@
                 (r >= 235 && g >= 235 && b >= 235) ||
                 (r >= 195 && r <= 225 && g >= 195 && g <= 225 && b >= 195 && b <= 225);
               if (isNeutral && isLightChecker) {
-                // Chỉ xóa nếu sát rìa ngoài hoặc ô caro sáng đồng nhất
                 const idx = i / 4;
                 const x = idx % off.width;
                 const y = Math.floor(idx / off.width);
-                if (x < 35 || x > off.width - 35 || y < 35 || y > off.height - 35) {
+                if (x < 45 || x > off.width - 45 || y < 45 || y > off.height - 45) {
                   px[i + 3] = 0;
                 }
               }
@@ -283,10 +284,10 @@
     };
 
     Promise.all([
-      loadCleanSprite("be-na.png"),
-      loadCleanSprite("cho-xu.png"),
-      loadCleanSprite("nha-vuon.jpg"),
-      loadCleanSprite("duong-xa.png")
+      loadCleanSprite("be-na.png", true),
+      loadCleanSprite("cho-xu.png", true),
+      loadCleanSprite("nha-vuon.png", false),
+      loadCleanSprite("duong-xa.png", false)
     ]).then(([g, d, y, s]) => {
       assets.girl = g;
       assets.dog = d;
@@ -433,7 +434,6 @@
       return { index: safeIdx, scene: sc, progress };
     }
 
-    // Vẽ khớp tay/chân/đuôi sinh động chồng khớp với ảnh nhân vật
     function drawLimb(x1, y1, cx, cy, x2, y2, color, width, tipRadius) {
       ctx.save();
       ctx.strokeStyle = color;
@@ -451,11 +451,9 @@
       ctx.restore();
     }
 
-    // Vẽ bối cảnh từ ảnh nhà vườn hoặc đường phố bạn gửi
     function drawSceneBackground(scene, t, sceneIdx, p) {
       const imgObj = scene.bgType === "street" ? assets.street : assets.yard;
       if (imgObj.ok && imgObj.el) {
-        // Pan / zoom nhẹ nhàng tạo chiều sâu điện ảnh
         const zoom = 1.03 + Math.sin(t * 0.45) * 0.015;
         const panX = Math.sin(t * 0.35 + sceneIdx) * 14;
         const w = canvas.width * zoom;
@@ -472,7 +470,6 @@
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
 
-      // Ánh chiều ấm áp ở cảnh cuối (Cảnh 7)
       if (sceneIdx === 6) {
         const warm = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
         warm.addColorStop(0, "rgba(251, 191, 36, 0.14)");
@@ -481,7 +478,6 @@
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
 
-      // Chiếc vòng cổ bạc có chuông nhỏ trên đường khi chưa đeo lại (Cảnh 4 - đầu Cảnh 6)
       if (sceneIdx === 3 || sceneIdx === 4 || (sceneIdx === 5 && p < 0.35)) {
         const collarX = sceneIdx === 3 ? 690 : 545;
         const collarY = 445 + Math.sin(t * 5) * 2;
@@ -493,7 +489,6 @@
         ctx.arc(0, 0, 18, 0.15 * Math.PI, 0.85 * Math.PI);
         ctx.stroke();
 
-        // Chuông bạc lấp lánh
         ctx.fillStyle = "#f8fafc";
         ctx.strokeStyle = "#64748b";
         ctx.lineWidth = 2;
@@ -502,7 +497,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Tia sáng lấp lánh
         const sparkle = 0.5 + 0.5 * Math.sin(t * 10);
         ctx.strokeStyle = `rgba(255, 255, 255, ${sparkle})`;
         ctx.lineWidth = 2;
@@ -516,14 +510,9 @@
       }
     }
 
-    /**
-     * Vẽ Bé Na từ ảnh gửi kèm + tay chân chuyển động khớp theo từng hành động:
-     * pose: "wave" | "water" | "search" | "walk" | "pick" | "attach" | "rest"
-     */
     function drawGirlAnimated(x, y, scale, pose, facing, t) {
       ctx.save();
 
-      // Bóng đổ trên mặt đất
       ctx.fillStyle = "rgba(15, 23, 42, 0.22)";
       ctx.beginPath();
       ctx.ellipse(x, y + 6, 36 * scale, 9 * scale, 0, 0, Math.PI * 2);
@@ -553,14 +542,12 @@
       ctx.rotate(tilt);
       ctx.scale(scale * facing, scale);
 
-      // Đôi chân bước / nhún chuyển động rõ ràng
       const stride = pose === "walk" ? Math.sin(t * 7) * 14 : pose === "wave" ? Math.sin(t * 5) * 5 : 0;
       const liftL = pose === "walk" ? Math.max(0, Math.cos(t * 7)) * 7 : 0;
       const liftR = pose === "walk" ? Math.max(0, -Math.cos(t * 7)) * 7 : 0;
       drawLimb(-18, -26, -22 + stride * 0.4, -10 - liftL * 0.4, -18 + stride, 2 - liftL, "#dc2626", 8, 7);
       drawLimb(18, -26, 22 - stride * 0.4, -10 - liftR * 0.4, 18 - stride, 2 - liftR, "#dc2626", 8, 7);
 
-      // Thân Bé Na (ảnh nhân vật gửi lên)
       const w = 138;
       const h = 178;
       if (assets.girl.ok && assets.girl.el) {
@@ -576,7 +563,6 @@
         ctx.fill();
       }
 
-      // Cánh tay chuyển động theo hành động
       const armColor = "#16a34a";
       const handColor = "#fbcfe8";
       if (pose === "wave") {
@@ -587,7 +573,6 @@
         ctx.arc(64, -134 + wave, 5, 0, Math.PI * 2);
         ctx.fill();
       } else if (pose === "water") {
-        // Tay phải cầm bình tưới nghiêng nhẹ
         const pour = Math.sin(t * 3.5) * 0.12;
         drawLimb(30, -86, 54, -78, 72, -74, armColor, 9, 6.5);
         ctx.save();
@@ -600,12 +585,10 @@
         ctx.roundRect(-12, -10, 24, 18, 5);
         ctx.fill();
         ctx.stroke();
-        // Vòi tưới
         ctx.beginPath();
         ctx.moveTo(10, -4);
         ctx.lineTo(24, -14);
         ctx.stroke();
-        // Tia nước
         ctx.strokeStyle = "rgba(125, 211, 252, 0.85)";
         ctx.beginPath();
         ctx.moveTo(25, -14);
@@ -627,10 +610,6 @@
       ctx.restore();
     }
 
-    /**
-     * Vẽ Chú Chó Xù từ ảnh gửi kèm + chuyển động đuôi vẫy, 4 chân chạy/đào đất/nhảy, tai và cổ bạc:
-     * action: "runJoy" | "sniff" | "confused" | "dig" | "jumpJoy" | "lieCalm"
-     */
     function drawDogAnimated(x, y, scale, action, facing, t, hasCollar = true) {
       ctx.save();
 
@@ -665,22 +644,17 @@
       ctx.rotate(bodyTilt);
       ctx.scale(scale * facing, scale);
 
-      // Đuôi vẫy tít ở phía sau
       const tailWag = Math.sin(t * (action === "lieCalm" ? 4 : 13)) * 18;
       drawLimb(-44, -44, -66, -64, -74, -56 + tailWag, "#d99b66", 8, 7);
 
-      // 4 chân chạy / cào đất linh hoạt
       const legPhase = t * 9;
       if (action !== "lieCalm") {
         const fSwing = action === "dig" ? Math.sin(t * 14) * 16 : Math.sin(legPhase) * 14;
         const bSwing = action === "dig" ? Math.cos(t * 10) * 6 : -Math.sin(legPhase) * 14;
-        // Chân sau
         drawLimb(-28, -28, -32 - bSwing * 0.5, -12, -26 - bSwing, 2, "#c28452", 8.5, 6.5);
-        // Chân trước
         drawLimb(24, -28, 28 + fSwing * 0.5, -12, 32 + fSwing, 2, "#e5b887", 8.5, 6.5);
       }
 
-      // Thân chú chó Xù (ảnh nhân vật gửi lên)
       const w = 132;
       const h = 132;
       if (assets.dog.ok && assets.dog.el) {
@@ -695,7 +669,6 @@
         ctx.fill();
       }
 
-      // Vòng cổ bạc có chuông nhỏ khi đang đeo
       if (hasCollar) {
         ctx.save();
         ctx.translate(22, -52);
@@ -716,7 +689,6 @@
         ctx.restore();
       }
 
-      // Dấu hiệu sủa vui "Gâu!" khi tìm thấy hoặc ngơ ngác
       if (action === "confused" || action === "dig" || action === "jumpJoy") {
         const pulse = 0.75 + 0.25 * Math.sin(t * 10);
         ctx.save();
@@ -751,7 +723,6 @@
       let dogX = 535, dogY = 472, dogScale = 0.94, dogAction = "runJoy", dogFacing = 1, hasCollar = true;
 
       if (sceneIdx === 0) {
-        // Cảnh 1: Sáng sớm trong sân vườn - Bé Na vẫy tay, Xù chạy tung tăng
         girlX = 385;
         girlY = 468;
         girlPose = "wave";
@@ -763,7 +734,6 @@
         dogFacing = Math.cos(p * Math.PI * 2) >= 0 ? 1 : -1;
         hasCollar = true;
       } else if (sceneIdx === 1) {
-        // Cảnh 2: Bé Na tưới vườn, Xù đùa vui rồi tuột vòng cổ bạc
         girlX = 365;
         girlY = 468;
         girlPose = "water";
@@ -775,7 +745,6 @@
         dogFacing = 1;
         hasCollar = p < 0.65;
       } else if (sceneIdx === 2) {
-        // Cảnh 3: Xù ngơ ngác, Bé Na quỳ xuống cùng tìm quanh sân
         girlX = lerp(390, 520, ep);
         girlY = 470;
         girlPose = "search";
@@ -787,7 +756,6 @@
         dogFacing = -1;
         hasCollar = false;
       } else if (sceneIdx === 3) {
-        // Cảnh 4: Ra đường lớn, Xù chạy trước đánh hơi, Bé Na bước theo
         dogX = lerp(230, 645, ep);
         dogY = 468;
         dogAction = p < 0.65 ? "sniff" : "runJoy";
@@ -799,7 +767,6 @@
         girlPose = "walk";
         girlFacing = 1;
       } else if (sceneIdx === 4) {
-        // Cảnh 5: Ở ngã tư, Xù cào chân tìm thấy vòng cổ bạc, Bé Na chạy tới nhặt
         dogX = 615;
         dogY = 468;
         dogAction = "dig";
@@ -811,7 +778,6 @@
         girlPose = p < 0.65 ? "walk" : "pick";
         girlFacing = 1;
       } else if (sceneIdx === 5) {
-        // Cảnh 6: Bé Na đeo lại vòng cổ bạc cho Xù, chuông reo leng keng rồi cùng bước về
         if (p < 0.45) {
           girlX = 485;
           girlY = 466;
@@ -835,7 +801,6 @@
           hasCollar = true;
         }
       } else if (sceneIdx === 6) {
-        // Cảnh 7: Về sân nhà lúc chiều dịu nhẹ, Xù nằm ngoan bên Bé Na
         girlX = 390;
         girlY = 468;
         girlPose = "rest";
@@ -955,7 +920,7 @@
 
     btnScript.addEventListener("click", () => {
       const content = SCENES.map(
-        (sc, i) => `[${formatTime(sc.start)} - ${formatTime(sc.end)}] ${sc.narration}`
+        (sc) => `[${formatTime(sc.start)} - ${formatTime(sc.end)}] ${sc.narration}`
       ).join("\n\n");
       const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
