@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chiếc Lá Nhỏ Và Đám Mây Ngủ Quên - Hoạt Hình HTML</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      background: #141b2d;
+      color: #f8fafc;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+    }
+    .player-wrap {
+      width: 100%;
+      max-width: 960px;
+      background: #1e293b;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    canvas {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border-radius: 12px;
+      background: #dff3fb;
+    }
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: #38bdf8;
+      color: #082f49;
+    }
+    .btn-secondary {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    .btn-export {
+      background: #34d399;
+      color: #064e3b;
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .timeline-bar {
+      width: 100%;
+      height: 7px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .timeline-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #38bdf8, #fbbf24);
+      transition: width 0.08s linear;
+    }
+    .status {
+      font-size: 13px;
+      color: #93c5fd;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="player-wrap">
+    <canvas id="sceneCanvas" width="960" height="540"></canvas>
+
+    <div class="timeline-bar">
+      <div id="timelineFill" class="timeline-fill"></div>
+    </div>
+
+    <div class="controls">
+      <div class="btn-group">
+        <button id="btnPlayPause" class="btn-primary">▶ Phát</button>
+        <button id="btnRestart" class="btn-secondary">↺ Xem lại</button>
+        <button id="btnExport" class="btn-export">⬇ Xuất Video</button>
+      </div>
+
+      <div class="meta">
+        <span id="sceneLabel">Cảnh 1/7</span>
+        <span id="timeLabel">0:00 / 1:30</span>
+      </div>
+    </div>
+
+    <div id="statusText" class="status">
+      Sẵn sàng! Nhấn "Phát" để xem câu chuyện hoạt hình (~90 giây).
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("sceneCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const btnPlayPause = document.getElementById("btnPlayPause");
+    const btnRestart = document.getElementById("btnRestart");
+    const btnExport = document.getElementById("btnExport");
+    const timelineFill = document.getElementById("timelineFill");
+    const sceneLabel = document.getElementById("sceneLabel");
+    const timeLabel = document.getElementById("timeLabel");
+    const statusText = document.getElementById("statusText");
+
+    const TOTAL_DURATION = 90; // 1 phút 30 giây (90s)
+    const FPS = 30;
+
+    // 7 cảnh khớp với câu chuyện
+    const SCENES = [
+      {
+        start: 0,
+        end: 12,
+        title: "Cảnh 1: Buổi sáng trong khu rừng",
+        subtitle:
+          "Trong một khu rừng nhỏ xanh mát có một chiếc lá tên là Lá Xanh. Sáng nào Lá Xanh cũng thức dậy sớm để đón ánh nắng ấm áp."
+      },
+      {
+        start: 12,
+        end: 25,
+        title: "Cảnh 2: Khu vườn khát nước",
+        subtitle:
+          "Hôm nay, khu vườn nhỏ bỗng thấy hơi khô. Các bạn hoa cúc khẽ nghiêng đầu, thì thầm rằng mình khát nước quá."
+      },
+      {
+        start: 25,
+        end: 40,
+        title: "Cảnh 3: Đám mây ngủ quên",
+        subtitle:
+          "Nhìn lên bầu trời cao, Mây Bông trắng muốt đang cuộn tròn ngủ quên mất rồi. Mây quên mất nhiệm vụ tưới mát cho khu vườn!"
+      },
+      {
+        start: 40,
+        end: 55,
+        title: "Cảnh 4: Lá Xanh nhờ Gió Nhẹ",
+        subtitle:
+          "Lá Xanh liền gọi: \"Bạn Gió Nhẹ ơi, giúp tớ bay lên gọi Mây Bông với!\" Gió Nhẹ mỉm cười, khẽ nâng Lá Xanh bay vút lên tầng mây."
+      },
+      {
+        start: 55,
+        end: 70,
+        title: "Cảnh 5: Đánh thức Mây Bông",
+        subtitle:
+          "Chạm tới Mây Bông, Lá Xanh khẽ vỗ nhẹ: \"Mây Bông ơi, thức dậy thôi!\" Mây Bông dụi mắt: \"Ái chà, tớ ngủ quên mất!\""
+      },
+      {
+        start: 70,
+        end: 82,
+        title: "Cảnh 6: Cơn mưa nhỏ dịu dàng",
+        subtitle:
+          "Thế là Mây Bông thả xuống những giọt mưa mát lành, tí tách rơi lên từng cánh hoa, ngọn cỏ. Khu vườn bỗng bừng tỉnh, xanh tươi."
+      },
+      {
+        start: 82,
+        end: 90,
+        title: "Cảnh 7: Cầu vồng và niềm vui",
+        subtitle:
+          "Cầu vồng rực rỡ hiện ra. Nhờ biết quan tâm và giúp đỡ bạn bè, Lá Xanh nhỏ bé đã mang lại niềm vui cho cả khu vườn."
+      }
+    ];
+
+    let currentTime = 0;
+    let isPlaying = false;
+    let lastTimestamp = null;
+    let rainDrops = Array.from({ length: 36 }, (_, i) => ({
+      offset: (i * 0.17) % 1,
+      xOffset: ((i * 53) % 240) - 120
+    }));
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function easeInOut(t) {
+      t = clamp01(t);
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    function formatTime(sec) {
+      const s = Math.floor(sec);
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${mins}:${rem < 10 ? "0" : ""}${rem}`;
+    }
+
+    function getSceneInfo(t) {
+      const idx = SCENES.findIndex((sc) => t >= sc.start && t <= sc.end);
+      const safeIdx = idx === -1 ? SCENES.length - 1 : idx;
+      const sc = SCENES[safeIdx];
+      const progress = clamp01((t - sc.start) / (sc.end - sc.start));
+      return { index: safeIdx, scene: sc, progress };
+    }
+
+    // Vẽ bầu trời, mặt trời, cầu vồng, rừng cây và vườn hoa
+    function drawBackground(t, sceneIdx, sceneProgress) {
+      const isDry = sceneIdx === 1 || sceneIdx === 2;
+      const isRaining = sceneIdx === 5;
+      const hasRainbow = sceneIdx === 6;
+
+      // Bầu trời pastel
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 410);
+      if (isRaining) {
+        skyGrad.addColorStop(0, "#cbd5e1");
+        skyGrad.addColorStop(1, "#e0f2fe");
+      } else if (isDry) {
+        skyGrad.addColorStop(0, "#bae6fd");
+        skyGrad.addColorStop(1, "#fef9c3");
+      } else {
+        skyGrad.addColorStop(0, "#bae6fd");
+        skyGrad.addColorStop(1, "#f0fdf4");
+      }
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, 960, 420);
+
+      // Cầu vồng ở cảnh cuối
+      if (hasRainbow) {
+        const alpha = clamp01(sceneProgress * 1.6);
+        const colors = [
+          "rgba(248, 113, 113, 0.55)",
+          "rgba(251, 146, 60, 0.55)",
+          "rgba(250, 204, 21, 0.55)",
+          "rgba(74, 222, 128, 0.55)",
+          "rgba(56, 189, 248, 0.55)",
+          "rgba(167, 139, 250, 0.55)"
+        ];
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        colors.forEach((col, i) => {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.arc(480, 395, 290 - i * 10, Math.PI, 0);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // Mặt trời cười hiền
+      const sunY = sceneIdx === 0 ? lerp(155, 85, easeInOut(sceneProgress)) : 85;
+      const sunX = 135;
+      ctx.save();
+      ctx.translate(sunX, sunY + Math.sin(t * 2) * 3);
+      ctx.fillStyle = "#fde047";
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, 42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Tia nắng xoay nhẹ
+      for (let i = 0; i < 12; i++) {
+        const angle = (i * Math.PI) / 6 + t * 0.25;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(angle) * 50, Math.sin(angle) * 50);
+        ctx.lineTo(Math.cos(angle) * 63, Math.sin(angle) * 63);
+        ctx.stroke();
+      }
+
+      // Mặt trời cười
+      ctx.fillStyle = "#78350f";
+      ctx.beginPath();
+      ctx.arc(-13, -5, 3.5, 0, Math.PI * 2);
+      ctx.arc(13, -5, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 4, 13, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+      ctx.restore();
+
+      // Rặng cây nền xa
+      const treePositions = [60, 150, 770, 875];
+      treePositions.forEach((tx, idx) => {
+        ctx.fillStyle = "#a16207";
+        ctx.fillRect(tx - 8, 325, 16, 65);
+        ctx.fillStyle = isDry ? "#a3e635" : "#86efac";
+        ctx.strokeStyle = "#4d7c0f";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(tx, 305 - (idx % 2) * 10, 46, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Đồng cỏ xanh & đất nền
+      const groundGrad = ctx.createLinearGradient(0, 385, 0, 540);
+      if (isDry) {
+        groundGrad.addColorStop(0, "#bef264");
+        groundGrad.addColorStop(1, "#84cc16");
+      } else {
+        groundGrad.addColorStop(0, "#86efac");
+        groundGrad.addColorStop(1, "#4ade80");
+      }
+      ctx.fillStyle = groundGrad;
+      ctx.fillRect(0, 385, 960, 155);
+
+      ctx.strokeStyle = "#16a34a";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 385);
+      ctx.lineTo(960, 385);
+      ctx.stroke();
+
+      // Các bông hoa cúc trong vườn (khát nước ở cảnh 2-3, tươi tỉnh lại từ cảnh 5-6)
+      const flowerXs = [190, 265, 690, 775, 845];
+      let droop = 0;
+      if (sceneIdx === 1) droop = lerp(0.1, 0.55, easeInOut(sceneProgress));
+      else if (sceneIdx === 2 || sceneIdx === 3 || sceneIdx === 4) droop = 0.55;
+      else if (sceneIdx === 5) droop = lerp(0.55, 0, easeInOut(sceneProgress));
+      else droop = 0;
+
+      flowerXs.forEach((fx, idx) => {
+        const fy = 412 + (idx % 2) * 14;
+        ctx.save();
+        ctx.translate(fx, fy);
+        ctx.rotate(droop * 0.65);
+
+        // Thân hoa
+        ctx.strokeStyle = "#15803d";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -34);
+        ctx.stroke();
+
+        // Cánh hoa
+        ctx.translate(0, -36);
+        for (let p = 0; p < 8; p++) {
+          ctx.save();
+          ctx.rotate((p * Math.PI) / 4);
+          ctx.fillStyle = p % 2 === 0 ? "#ffffff" : "#fef08a";
+          ctx.strokeStyle = "#ca8a04";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.ellipse(0, -10, 5.5, 9, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        // Nhụy hoa
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.arc(0, 0, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      });
+    }
+
+    // Vẽ nhân vật Lá Xanh (nét vẽ pastel bo tròn, vui vẻ / lo lắng / hạnh phúc)
+    function drawLeafCharacter(x, y, scale, expression, angle, sway) {
+      ctx.save();
+      ctx.translate(x, y + sway);
+      ctx.rotate(angle);
+      ctx.scale(scale, scale);
+
+      // Chân nhỏ
+      ctx.strokeStyle = "#3f6212";
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-12, 42);
+      ctx.lineTo(-14, 56);
+      ctx.moveTo(12, 42);
+      ctx.lineTo(14, 56);
+      ctx.stroke();
+
+      // Tay nhỏ
+      ctx.beginPath();
+      ctx.moveTo(-34, 6);
+      ctx.lineTo(-48, -4);
+      ctx.moveTo(34, 6);
+      ctx.lineTo(48, -4);
+      ctx.stroke();
+
+      // Thân chiếc lá bo tròn
+      const leafGrad = ctx.createLinearGradient(0, -55, 0, 48);
+      leafGrad.addColorStop(0, "#a3e635");
+      leafGrad.addColorStop(1, "#4d7c0f");
+      ctx.fillStyle = leafGrad;
+      ctx.strokeStyle = "#365314";
+      ctx.lineWidth = 3.5;
+
+      ctx.beginPath();
+      ctx.moveTo(0, -58);
+      ctx.bezierCurveTo(46, -25, 44, 28, 0, 46);
+      ctx.bezierCurveTo(-44, 28, -46, -25, 0, -58);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Gân lá mảnh
+      ctx.strokeStyle = "rgba(236, 252, 203, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -45);
+      ctx.lineTo(0, 36);
+      ctx.stroke();
+
+      // Má hồng
+      ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
+      ctx.beginPath();
+      ctx.arc(-18, 6, 6, 0, Math.PI * 2);
+      ctx.arc(18, 6, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mắt & miệng theo biểu cảm
+      ctx.fillStyle = "#1e293b";
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 2.8;
+
+      if (expression === "worried") {
+        ctx.beginPath();
+        ctx.arc(-11, -3, 4.5, 0, Math.PI * 2);
+        ctx.arc(11, -3, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        // Lông mày lo lắng
+        ctx.beginPath();
+        ctx.moveTo(-17, -12);
+        ctx.lineTo(-6, -8);
+        ctx.moveTo(17, -12);
+        ctx.lineTo(6, -8);
+        ctx.stroke();
+        // Miệng mếu nhẹ
+        ctx.beginPath();
+        ctx.arc(0, 15, 6, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+      } else {
+        // Vui vẻ / hạnh phúc
+        ctx.beginPath();
+        ctx.arc(-11, -3, 4.8, 0, Math.PI * 2);
+        ctx.arc(11, -3, 4.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(-12.5, -4.5, 1.8, 0, Math.PI * 2);
+        ctx.arc(9.5, -4.5, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Nụ cười tươi
+        ctx.fillStyle = "#fb7185";
+        ctx.beginPath();
+        ctx.arc(0, 6, 8, 0, Math.PI);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // Vẽ nhân vật Mây Bông (ngủ ngon / giật mình / tưới mưa)
+    function drawCloudCharacter(x, y, scale, state, t) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      const isRain = state === "rain";
+      const isSleeping = state === "sleep";
+
+      const cloudFill = isRain ? "#e2e8f0" : "#ffffff";
+      ctx.fillStyle = cloudFill;
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 3.5;
+
+      // Cụm mây tròn xoe
+      ctx.beginPath();
+      ctx.arc(-45, 8, 30, 0, Math.PI * 2);
+      ctx.arc(45, 8, 30, 0, Math.PI * 2);
+      ctx.arc(-22, -16, 36, 0, Math.PI * 2);
+      ctx.arc(22, -16, 36, 0, Math.PI * 2);
+      ctx.arc(0, 12, 38, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Che đường nối bên trong đám mây
+      ctx.fillStyle = cloudFill;
+      ctx.beginPath();
+      ctx.arc(-45, 8, 28, 0, Math.PI * 2);
+      ctx.arc(45, 8, 28, 0, Math.PI * 2);
+      ctx.arc(-22, -16, 34, 0, Math.PI * 2);
+      ctx.arc(22, -16, 34, 0, Math.PI * 2);
+      ctx.arc(0, 12, 36, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Viền ngoài đám mây
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.arc(-45, 8, 30, Math.PI * 0.6, Math.PI * 1.65);
+      ctx.arc(-22, -16, 36, Math.PI * 0.95, Math.PI * 1.65);
+      ctx.arc(22, -16, 36, Math.PI * 1.35, Math.PI * 2.05);
+      ctx.arc(45, 8, 30, Math.PI * 1.35, Math.PI * 0.4);
+      ctx.stroke();
+
+      // Má hồng
+      ctx.fillStyle = "rgba(244, 114, 182, 0.45)";
+      ctx.beginPath();
+      ctx.arc(-24, 10, 7, 0, Math.PI * 2);
+      ctx.arc(24, 10, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mắt & biểu cảm
+      ctx.strokeStyle = "#334155";
+      ctx.fillStyle = "#334155";
+      ctx.lineWidth = 2.8;
+
+      if (isSleeping) {
+        // Mắt nhắm ngủ ngon
+        ctx.beginPath();
+        ctx.arc(-14, 2, 7, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(14, 2, 7, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+
+        // Miệng nhỏ
+        ctx.beginPath();
+        ctx.arc(0, 12, 4, 0, Math.PI);
+        ctx.stroke();
+
+        // Chữ Zzz bay lên
+        ctx.fillStyle = "#0284c7";
+        ctx.font = "bold 18px sans-serif";
+        const zOffset = (t * 22) % 36;
+        ctx.fillText("z", 58, -14 - zOffset * 0.5);
+        ctx.font = "bold 22px sans-serif";
+        ctx.fillText("Z", 74, -28 - zOffset * 0.7);
+      } else if (state === "awake") {
+        // Mở to mắt ngạc nhiên rồi cười
+        ctx.beginPath();
+        ctx.arc(-14, 0, 6.5, 0, Math.PI * 2);
+        ctx.arc(14, 0, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(-16, -2, 2.2, 0, Math.PI * 2);
+        ctx.arc(12, -2, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#334155";
+        ctx.beginPath();
+        ctx.arc(0, 10, 8, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+      } else {
+        // Tưới mưa vui vẻ
+        ctx.beginPath();
+        ctx.arc(-14, 1, 5, 0, Math.PI * 2);
+        ctx.arc(14, 1, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 10, 7, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+      }
+
+      // Hạt mưa khi tưới vườn
+      if (isRain) {
+        ctx.fillStyle = "#38bdf8";
+        rainDrops.forEach((drop) => {
+          const cycle = (t * 1.4 + drop.offset) % 1;
+          const rx = drop.xOffset * 0.65;
+          const ry = 46 + cycle * 235;
+          const alpha = 1 - cycle * 0.5;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.ellipse(rx, ry, 3.5, 6.5, 0.12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      ctx.restore();
+    }
+
+    // Vẽ nhân vật Gió Nhẹ (luồng gió xanh dịu dàng lướt qua)
+    function drawWindCharacter(x, y, scale, t, visibleAlpha = 1) {
+      if (visibleAlpha <= 0.02) return;
+      ctx.save();
+      ctx.globalAlpha = visibleAlpha;
+      ctx.translate(x, y + Math.sin(t * 3.5) * 8);
+      ctx.scale(scale, scale);
+
+      // Dải gió uốn lượn mềm mại
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 7;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-75, -18);
+      ctx.bezierCurveTo(-30, -45, 25, -42, 62, -16);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#7dd3fc";
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.moveTo(-85, 18);
+      ctx.bezierCurveTo(-35, 38, 20, 36, 55, 14);
+      ctx.stroke();
+
+      // Khuôn mặt Gió Nhẹ mỉm cười
+      ctx.fillStyle = "#e0f2fe";
+      ctx.strokeStyle = "#0284c7";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(8, 0, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#0369a1";
+      ctx.beginPath();
+      ctx.arc(0, -3, 3.5, 0, Math.PI * 2);
+      ctx.arc(16, -3, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(8, 5, 7, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // Vẽ phụ đề dẫn truyện ở đáy khung hình
+    function drawSubtitle(scene) {
+      ctx.save();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
+      ctx.beginPath();
+      ctx.roundRect(48, 452, 864, 68, 14);
+      ctx.fill();
+
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = "bold 14px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(scene.title.toUpperCase(), 68, 474);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "17px sans-serif";
+      const words = scene.subtitle.split(" ");
+      let line1 = "";
+      let line2 = "";
+      for (const w of words) {
+        const test = line1 ? `${line1} ${w}` : w;
+        if (ctx.measureText(test).width < 820 && !line2) {
+          line1 = test;
+        } else {
+          line2 = line2 ? `${line2} ${w}` : w;
+        }
+      }
+      ctx.fillText(line1, 68, 497);
+      if (line2) ctx.fillText(line2, 68, 515);
+      ctx.restore();
+    }
+
+    // Render 1 khung hình theo thời gian `t`
+    function renderFrame(t) {
+      const clampedT = Math.max(0, Math.min(TOTAL_DURATION, t));
+      const { index: sceneIdx, scene, progress: p } = getSceneInfo(clampedT);
+      const ep = easeInOut(p);
+
+      drawBackground(clampedT, sceneIdx, p);
+
+      // Tính vị trí & trạng thái từng nhân vật theo từng cảnh
+      let leafX = 430;
+      let leafY = 342;
+      let leafScale = 1.0;
+      let leafExpr = "happy";
+      let leafAngle = Math.sin(clampedT * 3) * 0.06;
+
+      let cloudX = 630;
+      let cloudY = 128;
+      let cloudScale = 1.15;
+      let cloudState = "sleep";
+
+      let windX = 240;
+      let windY = 260;
+      let windAlpha = 0;
+
+      if (sceneIdx === 0) {
+        leafX = 430;
+        leafY = 342;
+        leafExpr = "happy";
+        cloudState = "sleep";
+      } else if (sceneIdx === 1) {
+        leafX = lerp(430, 360, ep);
+        leafY = 342;
+        leafExpr = "worried";
+        cloudState = "sleep";
+      } else if (sceneIdx === 2) {
+        leafX = 360;
+        leafY = 342;
+        leafExpr = "worried";
+        cloudState = "sleep";
+        cloudX = 630 + Math.sin(clampedT * 1.2) * 14;
+      } else if (sceneIdx === 3) {
+        // Gió Nhẹ xuất hiện và nâng Lá Xanh bay lên tầng mây
+        windAlpha = clamp01(p * 2.5);
+        windX = lerp(180, 520, ep);
+        windY = lerp(330, 155, ep);
+        leafX = lerp(360, 535, ep);
+        leafY = lerp(342, 148, ep);
+        leafExpr = "happy";
+        leafAngle = lerp(-0.1, 0.22, ep);
+        cloudState = "sleep";
+      } else if (sceneIdx === 4) {
+        // Đánh thức Mây Bông
+        windAlpha = Math.max(0, 1 - p * 2);
+        windX = 520;
+        windY = 155;
+        leafX = 530 + Math.sin(clampedT * 6) * 8;
+        leafY = 148;
+        leafExpr = "happy";
+        cloudX = 650;
+        cloudY = 128;
+        cloudState = p < 0.35 ? "sleep" : "awake";
+      } else if (sceneIdx === 5) {
+        // Mây Bông tưới mưa dịu dàng
+        leafX = lerp(530, 440, ep);
+        leafY = lerp(148, 342, ep);
+        leafExpr = "happy";
+        cloudX = lerp(650, 480, ep);
+        cloudY = 122;
+        cloudState = "rain";
+      } else if (sceneIdx === 6) {
+        // Cầu vồng và niềm vui cả khu vườn
+        leafX = 435;
+        leafY = 342;
+        leafExpr = "happy";
+        cloudX = 610;
+        cloudY = 125;
+        cloudState = "awake";
+        windAlpha = 0.85;
+        windX = 270 + Math.sin(clampedT * 2) * 25;
+        windY = 215;
+      }
+
+      const sway = Math.sin(clampedT * 4) * 3.5;
+
+      // Vẽ theo thứ tự chiều sâu
+      drawCloudCharacter(cloudX, cloudY, cloudScale, cloudState, clampedT);
+      drawWindCharacter(windX, windY, 0.95, clampedT, windAlpha);
+      drawLeafCharacter(leafX, leafY, leafScale, leafExpr, leafAngle, sway);
+      drawSubtitle(scene);
+
+      // Cập nhật thanh tiến trình & nhãn
+      timelineFill.style.width = `${(clampedT / TOTAL_DURATION) * 100}%`;
+      sceneLabel.textContent = `Cảnh ${sceneIdx + 1}/${SCENES.length}`;
+      timeLabel.textContent = `${formatTime(clampedT)} / ${formatTime(TOTAL_DURATION)}`;
+    }
+
+    function loop(timestamp) {
+      if (!isPlaying) {
+        lastTimestamp = null;
+        return;
+      }
+      if (lastTimestamp !== null) {
+        const dt = (timestamp - lastTimestamp) / 1000;
+        currentTime += dt;
+        if (currentTime >= TOTAL_DURATION) {
+          currentTime = TOTAL_DURATION;
+          isPlaying = false;
+          btnPlayPause.textContent = "▶ Phát";
+          statusText.textContent = "Đã xem hết câu chuyện! Nhấn 'Xem lại' để chạy lại.";
+        }
+      }
+      lastTimestamp = timestamp;
+      renderFrame(currentTime);
+      if (isPlaying) {
+        requestAnimationFrame(loop);
+      }
+    }
+
+    btnPlayPause.addEventListener("click", () => {
+      if (currentTime >= TOTAL_DURATION) {
+        currentTime = 0;
+      }
+      isPlaying = !isPlaying;
+      btnPlayPause.textContent = isPlaying ? "⏸ Tạm dừng" : "▶ Phát";
+      if (isPlaying) {
+        statusText.textContent = "Đang trình chiếu câu chuyện hoạt hình...";
+        requestAnimationFrame(loop);
+      } else {
+        statusText.textContent = "Đã tạm dừng.";
+      }
+    });
+
+    btnRestart.addEventListener("click", () => {
+      currentTime = 0;
+      isPlaying = true;
+      btnPlayPause.textContent = "⏸ Tạm dừng";
+      statusText.textContent = "Đang chạy lại từ đầu...";
+      requestAnimationFrame(loop);
+    });
+
+    // Xuất video trực tiếp từ Canvas bằng MediaRecorder (ưu tiên MP4 nếu trình duyệt hỗ trợ, fallback WebM)
+    btnExport.addEventListener("click", () => {
+      if (typeof MediaRecorder === "undefined") {
+        statusText.textContent = "Trình duyệt này không hỗ trợ MediaRecorder.";
+        return;
+      }
+
+      const candidates = [
+        "video/mp4;codecs=avc1",
+        "video/mp4",
+        "video/webm;codecs=vp9",
+        "video/webm"
+      ];
+      const mimeType = candidates.find((type) => MediaRecorder.isTypeSupported(type));
+      if (!mimeType) {
+        statusText.textContent = "Không tìm thấy định dạng video tương thích để ghi.";
+        return;
+      }
+
+      const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+      isPlaying = false;
+      btnPlayPause.textContent = "▶ Phát";
+      btnPlayPause.disabled = true;
+      btnRestart.disabled = true;
+      btnExport.disabled = true;
+
+      statusText.textContent = `Đang xuất video (${ext.toUpperCase()})... Vui lòng đợi hoặc chạy nhanh khung hình.`;
+
+      const stream = canvas.captureStream(FPS);
+      const recorder = new MediaRecorder(stream, { mimeType });
+      const chunks = [];
+
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `chiec_la_nho_va_dam_may_ngu_quen.${ext}`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+        btnPlayPause.disabled = false;
+        btnRestart.disabled = false;
+        btnExport.disabled = false;
+        statusText.textContent = `Hoàn tất! Đã tải file chiec_la_nho_va_dam_may_ngu_quen.${ext}`;
+      };
+
+      recorder.start();
+
+      let frameIdx = 0;
+      const totalFrames = TOTAL_DURATION * FPS;
+      const stepMs = 1000 / FPS;
+
+      const interval = setInterval(() => {
+        frameIdx++;
+        currentTime = (frameIdx / totalFrames) * TOTAL_DURATION;
+        renderFrame(currentTime);
+        statusText.textContent = `Đang ghi video (${ext.toUpperCase()}): ${Math.round(
+          (frameIdx / totalFrames) * 100
+        )}%`;
+
+        if (frameIdx >= totalFrames) {
+          clearInterval(interval);
+          recorder.stop();
+        }
+      }, stepMs);
+    });
+
+    // Vẽ khung hình mở đầu ngay khi tải trang
+    renderFrame(0);
+  </script>
+</body>
+</html>
