@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chiếc Lá Nhỏ Và Đám Mây Ngủ Quên</title>
+  <title>Bé Na Và Chú Chó Xù Đi Tìm Chiếc Vòng Cổ Bạc</title>
   <style>
     * {
       box-sizing: border-box;
@@ -87,7 +87,7 @@
       background: #0f172a;
       color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      max-width: 220px;
+      max-width: 210px;
     }
     .meta {
       display: flex;
@@ -138,12 +138,12 @@
       </div>
 
       <div class="meta">
-        <span id="timeLabel">0:00 / 1:30</span>
+        <span id="timeLabel">0:00 / 1:45</span>
       </div>
     </div>
 
     <div id="statusText" class="status">
-      Sẵn sàng! Nhấn "Phát" để nghe giọng đọc, nhạc nền và xem hoạt hình.
+      Đang tải ảnh Bé Na, Chú Chó Xù, Nhà vườn và Đường xá...
     </div>
   </div>
 
@@ -163,113 +163,187 @@
     const timeLabel = document.getElementById("timeLabel");
     const statusText = document.getElementById("statusText");
 
-    const TOTAL_DURATION = 90;
+    const TOTAL_DURATION = 105; // 1:45 (7 cảnh)
     const FPS = 30;
 
     const SCENES = [
       {
         start: 0,
-        end: 12,
+        end: 15,
+        bgType: "yard",
         narration:
-          "Trong một khu rừng nhỏ xanh mát có một chiếc lá tên là Lá Xanh. Sáng nào Lá Xanh cũng thức dậy sớm để đón ánh nắng ấm áp.",
-        rate: 0.94,
-        pitch: 1.08
-      },
-      {
-        start: 12,
-        end: 25,
-        narration:
-          "Hôm nay, khu vườn nhỏ bỗng thấy hơi khô. Các bạn hoa cúc khẽ nghiêng đầu, thì thầm rằng mình khát nước quá.",
-        rate: 0.92,
-        pitch: 1.02
-      },
-      {
-        start: 25,
-        end: 40,
-        narration:
-          "Nhìn lên bầu trời cao, Mây Bông trắng muốt đang cuộn tròn ngủ quên mất rồi. Mây quên mất nhiệm vụ tưới mát cho khu vườn!",
-        rate: 0.9,
-        pitch: 0.98
-      },
-      {
-        start: 40,
-        end: 55,
-        narration:
-          "Lá Xanh liền gọi: Bạn Gió Nhẹ ơi, giúp tớ bay lên gọi Mây Bông với! Gió Nhẹ mỉm cười, khẽ nâng Lá Xanh bay vút lên tầng mây.",
-        rate: 0.98,
-        pitch: 1.12
-      },
-      {
-        start: 55,
-        end: 70,
-        narration:
-          "Chạm tới Mây Bông, Lá Xanh khẽ vỗ nhẹ: Mây Bông ơi, thức dậy thôi! Các bạn hoa dưới vườn đang khát nước lắm. Mây Bông dụi mắt: Ái chà, tớ ngủ quên mất!",
-        rate: 0.96,
-        pitch: 1.06
-      },
-      {
-        start: 70,
-        end: 82,
-        narration:
-          "Thế là Mây Bông thả xuống những giọt mưa mát lành, tí tách rơi lên từng cánh hoa, ngọn cỏ. Khu vườn bỗng bừng tỉnh, xanh tươi và thơm ngát.",
+          "Trong ngôi nhà nhỏ có mảnh sân vườn xanh mát, bé Na và chú chó Xù lúc nào cũng quấn quýt bên nhau. Sáng nào Xù cũng chạy tung tăng quanh sân, vẫy đuôi chào ngày mới.",
         rate: 0.95,
         pitch: 1.08
       },
       {
-        start: 82,
-        end: 90,
+        start: 15,
+        end: 30,
+        bgType: "yard",
         narration:
-          "Cầu vồng rực rỡ hiện ra. Nhờ biết quan tâm và giúp đỡ bạn bè, Lá Xanh nhỏ bé đã mang lại niềm vui cho cả khu vườn.",
-        rate: 0.93,
+          "Bé Na đang chăm chỉ tưới nước cho vườn hoa thì Xù mải chạy nhảy đùa vui. Chẳng may, chiếc vòng cổ bạc xinh xắn của Xù tuột ra và lọt mất vào đám lá gần sân.",
+        rate: 0.94,
+        pitch: 1.04
+      },
+      {
+        start: 30,
+        end: 45,
+        bgType: "yard",
+        narration:
+          "Phát hiện thiếu mất chiếc vòng cổ, Xù nghiêng đầu ngơ ngác rồi sủa khẽ. Bé Na dừng tay suy nghĩ rồi quỳ xuống cùng Xù tìm khắp lối đi và bồn hoa.",
+        rate: 0.92,
+        pitch: 1.02
+      },
+      {
+        start: 45,
+        end: 62,
+        bgType: "street",
+        narration:
+          "Tìm hoài trong sân chẳng thấy, bé Na bước ra con đường lớn. Xù chạy đi trước, cúi mũi đánh hơi từng bước dọc lối đi rồi quay lại nhìn bé Na đầy hào hứng.",
+        rate: 0.97,
         pitch: 1.1
+      },
+      {
+        start: 62,
+        end: 78,
+        bgType: "street",
+        narration:
+          "Đi tới đoạn ngã tư rộn ràng, Xù dừng lại bên lề đường, cào nhẹ chân trước rồi sủa vui vẻ. Bé Na chạy tới, vui sướng nhặt chiếc vòng cổ bạc sáng lấp lánh lên.",
+        rate: 0.96,
+        pitch: 1.12
+      },
+      {
+        start: 78,
+        end: 92,
+        bgType: "street",
+        narration:
+          "Bé Na khéo léo đeo lại vòng cổ cho Xù, chiếc chuông nhỏ khẽ reo leng keng. Xù mừng rỡ nhảy cẫng lên rồi cùng bé Na sánh bước trở về.",
+        rate: 0.95,
+        pitch: 1.08
+      },
+      {
+        start: 92,
+        end: 105,
+        bgType: "yard",
+        narration:
+          "Về tới sân nhà khi nắng chiều dịu nhẹ, Xù nằm ngoan bên lối đi cùng bé Na. Chuyến đi tìm chiếc vòng cổ bạc khép lại thật ấm áp và vui tươi.",
+        rate: 0.93,
+        pitch: 1.06
       }
     ];
+
+    // Nạp 4 ảnh bạn gửi và xử lý bỏ ô caro nền giả cho nhân vật nếu có thể
+    function loadCleanSprite(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const off = document.createElement("canvas");
+            off.width = img.width;
+            off.height = img.height;
+            const octx = off.getContext("2d");
+            octx.drawImage(img, 0, 0);
+            const data = octx.getImageData(0, 0, off.width, off.height);
+            const px = data.data;
+
+            // Xóa các ô vuông xám/trắng đặc trưng của nền caro giả quanh viền nhân vật
+            for (let i = 0; i < px.length; i += 4) {
+              const r = px[i], g = px[i + 1], b = px[i + 2];
+              const isNeutral = Math.abs(r - g) <= 6 && Math.abs(g - b) <= 6;
+              const isLightChecker =
+                (r >= 235 && g >= 235 && b >= 235) ||
+                (r >= 195 && r <= 225 && g >= 195 && g <= 225 && b >= 195 && b <= 225);
+              if (isNeutral && isLightChecker) {
+                // Chỉ xóa nếu sát rìa ngoài hoặc ô caro sáng đồng nhất
+                const idx = i / 4;
+                const x = idx % off.width;
+                const y = Math.floor(idx / off.width);
+                if (x < 35 || x > off.width - 35 || y < 35 || y > off.height - 35) {
+                  px[i + 3] = 0;
+                }
+              }
+            }
+            octx.putImageData(data, 0, 0);
+            resolve({ el: off, ok: true });
+          } catch {
+            resolve({ el: img, ok: true });
+          }
+        };
+        img.onerror = () => resolve({ el: null, ok: false });
+        img.src = src;
+      });
+    }
+
+    const assets = {
+      girl: { el: null, ok: false },
+      dog: { el: null, ok: false },
+      yard: { el: null, ok: false },
+      street: { el: null, ok: false }
+    };
+
+    Promise.all([
+      loadCleanSprite("be-na.png"),
+      loadCleanSprite("cho-xu.png"),
+      loadCleanSprite("nha-vuon.jpg"),
+      loadCleanSprite("duong-xa.png")
+    ]).then(([g, d, y, s]) => {
+      assets.girl = g;
+      assets.dog = d;
+      assets.yard = y;
+      assets.street = s;
+      const loadedCount = [g.ok, d.ok, y.ok, s.ok].filter(Boolean).length;
+      statusText.textContent =
+        loadedCount === 4
+          ? "Đã sẵn sàng đủ 4 ảnh nhân vật & bối cảnh! Nhấn 'Phát' để xem."
+          : `Đã nạp ${loadedCount}/4 ảnh (các phần còn lại dùng nền vẽ dự phòng). Nhấn 'Phát' để xem.`;
+      renderFrame(currentTime);
+    });
 
     let currentTime = 0;
     let isPlaying = false;
     let lastTimestamp = null;
     let lastSpokenIdx = -1;
+    let lastBellTime = -10;
     let voiceEnabled = true;
     let musicEnabled = true;
     let availableVoices = [];
 
-    // Nhạc nền nhẹ nhàng du dương bằng Web Audio API
     let audioCtx = null;
     let musicInterval = null;
     let musicStep = 0;
-    // Giai điệu ngũ cung ấm áp (C5, D5, E5, G5, A5, G5, E5, D5)
     const melodyNotes = [523.25, 587.33, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33];
 
     function ensureAudioContext() {
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          audioCtx = new AudioContextClass();
-        }
+        if (AudioContextClass) audioCtx = new AudioContextClass();
       }
       if (audioCtx && audioCtx.state === "suspended") {
         audioCtx.resume().catch(() => {});
       }
     }
 
-    function playSoftNote(freq, duration = 0.65) {
+    function playSoftNote(freq, duration = 0.68, vol = 0.032) {
       if (!musicEnabled || !audioCtx) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-
       osc.type = "sine";
       osc.frequency.setValueAtTime(freq, now);
-
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.07);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-
       osc.start(now);
       osc.stop(now + duration + 0.02);
+    }
+
+    function playBellChime() {
+      if (!musicEnabled || !audioCtx) return;
+      playSoftNote(1318.5, 0.25, 0.04);
+      setTimeout(() => playSoftNote(1567.98, 0.3, 0.035), 110);
     }
 
     function startBackgroundMusic() {
@@ -278,8 +352,7 @@
       ensureAudioContext();
       musicInterval = setInterval(() => {
         if (!isPlaying || !musicEnabled) return;
-        const note = melodyNotes[musicStep % melodyNotes.length];
-        playSoftNote(note, 0.72);
+        playSoftNote(melodyNotes[musicStep % melodyNotes.length], 0.72, 0.03);
         musicStep++;
       }, 620);
     }
@@ -291,15 +364,12 @@
       }
     }
 
-    // Nạp danh sách giọng đọc tiếng Việt có sẵn trên trình duyệt
     function loadVoices() {
       if (!("speechSynthesis" in window)) return;
       const voices = window.speechSynthesis.getVoices();
       if (!voices.length) return;
-
       const viVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("vi"));
       availableVoices = viVoices.length ? viVoices : voices;
-
       voiceSelect.innerHTML = "";
       availableVoices.forEach((v, idx) => {
         const opt = document.createElement("option");
@@ -307,14 +377,10 @@
         opt.textContent = `${v.name} (${v.lang})`;
         voiceSelect.appendChild(opt);
       });
-
-      // Ưu tiên giọng nữ Việt Nam hoặc giọng tự nhiên nếu có
       const preferredIdx = availableVoices.findIndex((v) =>
         /hoai|linh|minh|an|mai|natural|google/i.test(v.name)
       );
-      if (preferredIdx >= 0) {
-        voiceSelect.value = String(preferredIdx);
-      }
+      if (preferredIdx >= 0) voiceSelect.value = String(preferredIdx);
     }
 
     if ("speechSynthesis" in window) {
@@ -326,53 +392,39 @@
       if (!voiceEnabled || !("speechSynthesis" in window)) return;
       const sc = SCENES[sceneIdx];
       if (!sc) return;
-
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(sc.narration);
       utter.lang = "vi-VN";
       utter.rate = sc.rate;
       utter.pitch = sc.pitch;
       utter.volume = 1.0;
-
       const selectedIdx = parseInt(voiceSelect.value, 10);
       if (!Number.isNaN(selectedIdx) && availableVoices[selectedIdx]) {
         utter.voice = availableVoices[selectedIdx];
       }
-
       window.speechSynthesis.speak(utter);
     }
 
     function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
-
-    const rainDrops = Array.from({ length: 42 }, (_, i) => ({
-      offset: (i * 0.19) % 1,
-      xOffset: ((i * 59) % 260) - 130
-    }));
 
     function lerp(a, b, t) {
       return a + (b - a) * t;
     }
-
     function clamp01(v) {
       return Math.max(0, Math.min(1, v));
     }
-
     function easeInOut(t) {
       t = clamp01(t);
       return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     }
-
     function formatTime(sec) {
       const s = Math.floor(sec);
       const mins = Math.floor(s / 60);
       const rem = s % 60;
       return `${mins}:${rem < 10 ? "0" : ""}${rem}`;
     }
-
     function getSceneInfo(t) {
       const idx = SCENES.findIndex((sc) => t >= sc.start && t <= sc.end);
       const safeIdx = idx === -1 ? SCENES.length - 1 : idx;
@@ -381,658 +433,423 @@
       return { index: safeIdx, scene: sc, progress };
     }
 
-    function drawLimb(shoulderX, shoulderY, elbowX, elbowY, handX, handY, color, width, tipRadius) {
+    // Vẽ khớp tay/chân/đuôi sinh động chồng khớp với ảnh nhân vật
+    function drawLimb(x1, y1, cx, cy, x2, y2, color, width, tipRadius) {
       ctx.save();
       ctx.strokeStyle = color;
       ctx.lineWidth = width;
       ctx.lineCap = "round";
-      ctx.lineJoin = "round";
       ctx.beginPath();
-      ctx.moveTo(shoulderX, shoulderY);
-      ctx.quadraticCurveTo(elbowX, elbowY, handX, handY);
+      ctx.moveTo(x1, y1);
+      ctx.quadraticCurveTo(cx, cy, x2, y2);
       ctx.stroke();
 
       ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(handX, handY, tipRadius, 0, Math.PI * 2);
+      ctx.arc(x2, y2, tipRadius, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    function drawBackground(t, sceneIdx, sceneProgress) {
-      const isDry = sceneIdx === 1 || sceneIdx === 2;
-      const isRaining = sceneIdx === 5;
-      const hasRainbow = sceneIdx === 6;
-
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, 425);
-      if (isRaining) {
-        skyGrad.addColorStop(0, "#cbd5e1");
-        skyGrad.addColorStop(1, "#e0f2fe");
-      } else if (isDry) {
-        skyGrad.addColorStop(0, "#bae6fd");
-        skyGrad.addColorStop(1, "#fef9c3");
+    // Vẽ bối cảnh từ ảnh nhà vườn hoặc đường phố bạn gửi
+    function drawSceneBackground(scene, t, sceneIdx, p) {
+      const imgObj = scene.bgType === "street" ? assets.street : assets.yard;
+      if (imgObj.ok && imgObj.el) {
+        // Pan / zoom nhẹ nhàng tạo chiều sâu điện ảnh
+        const zoom = 1.03 + Math.sin(t * 0.45) * 0.015;
+        const panX = Math.sin(t * 0.35 + sceneIdx) * 14;
+        const w = canvas.width * zoom;
+        const h = canvas.height * zoom;
+        const x = (canvas.width - w) / 2 + panX;
+        const y = (canvas.height - h) / 2;
+        ctx.drawImage(imgObj.el, x, y, w, h);
       } else {
-        skyGrad.addColorStop(0, "#bae6fd");
-        skyGrad.addColorStop(1, "#f0fdf4");
+        const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        sky.addColorStop(0, "#bae6fd");
+        sky.addColorStop(0.65, "#dcfce7");
+        sky.addColorStop(1, "#86efac");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, 960, 430);
 
-      if (hasRainbow) {
-        const alpha = clamp01(sceneProgress * 1.6);
-        const colors = [
-          "rgba(248, 113, 113, 0.58)",
-          "rgba(251, 146, 60, 0.58)",
-          "rgba(250, 204, 21, 0.58)",
-          "rgba(74, 222, 128, 0.58)",
-          "rgba(56, 189, 248, 0.58)",
-          "rgba(167, 139, 250, 0.58)"
-        ];
+      // Ánh chiều ấm áp ở cảnh cuối (Cảnh 7)
+      if (sceneIdx === 6) {
+        const warm = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        warm.addColorStop(0, "rgba(251, 191, 36, 0.14)");
+        warm.addColorStop(1, "rgba(249, 115, 22, 0.18)");
+        ctx.fillStyle = warm;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      // Chiếc vòng cổ bạc có chuông nhỏ trên đường khi chưa đeo lại (Cảnh 4 - đầu Cảnh 6)
+      if (sceneIdx === 3 || sceneIdx === 4 || (sceneIdx === 5 && p < 0.35)) {
+        const collarX = sceneIdx === 3 ? 690 : 545;
+        const collarY = 445 + Math.sin(t * 5) * 2;
         ctx.save();
-        ctx.globalAlpha = alpha;
-        colors.forEach((col, i) => {
-          ctx.strokeStyle = col;
-          ctx.lineWidth = 10;
-          ctx.beginPath();
-          ctx.arc(480, 405, 295 - i * 10, Math.PI, 0);
-          ctx.stroke();
-        });
-        ctx.restore();
-      }
-
-      const sunY = sceneIdx === 0 ? lerp(155, 85, easeInOut(sceneProgress)) : 85;
-      const sunX = 135;
-      ctx.save();
-      ctx.translate(sunX, sunY + Math.sin(t * 2) * 3);
-      ctx.fillStyle = "#fde047";
-      ctx.strokeStyle = "#f59e0b";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(0, 0, 42, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      for (let i = 0; i < 12; i++) {
-        const angle = (i * Math.PI) / 6 + t * 0.25;
+        ctx.translate(collarX, collarY);
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.moveTo(Math.cos(angle) * 50, Math.sin(angle) * 50);
-        ctx.lineTo(Math.cos(angle) * 63, Math.sin(angle) * 63);
+        ctx.arc(0, 0, 18, 0.15 * Math.PI, 0.85 * Math.PI);
         ctx.stroke();
-      }
 
-      ctx.fillStyle = "#78350f";
-      ctx.beginPath();
-      ctx.arc(-13, -5, 3.5, 0, Math.PI * 2);
-      ctx.arc(13, -5, 3.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(0, 4, 13, 0.15 * Math.PI, 0.85 * Math.PI);
-      ctx.stroke();
-      ctx.restore();
-
-      const treePositions = [60, 150, 770, 875];
-      treePositions.forEach((tx, idx) => {
-        ctx.fillStyle = "#a16207";
-        ctx.fillRect(tx - 8, 335, 16, 65);
-        ctx.fillStyle = isDry ? "#a3e635" : "#86efac";
-        ctx.strokeStyle = "#4d7c0f";
-        ctx.lineWidth = 2.5;
+        // Chuông bạc lấp lánh
+        ctx.fillStyle = "#f8fafc";
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(tx, 315 - (idx % 2) * 10, 46, 0, Math.PI * 2);
+        ctx.arc(0, 18, 8, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-      });
 
-      const groundGrad = ctx.createLinearGradient(0, 395, 0, 540);
-      if (isDry) {
-        groundGrad.addColorStop(0, "#bef264");
-        groundGrad.addColorStop(1, "#84cc16");
-      } else {
-        groundGrad.addColorStop(0, "#86efac");
-        groundGrad.addColorStop(1, "#4ade80");
-      }
-      ctx.fillStyle = groundGrad;
-      ctx.fillRect(0, 395, 960, 145);
-
-      ctx.strokeStyle = "#16a34a";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(0, 395);
-      ctx.lineTo(960, 395);
-      ctx.stroke();
-
-      const flowerXs = [190, 265, 690, 775, 845];
-      let droop = 0;
-      if (sceneIdx === 1) droop = lerp(0.1, 0.65, easeInOut(sceneProgress));
-      else if (sceneIdx === 2 || sceneIdx === 3 || sceneIdx === 4) droop = 0.65;
-      else if (sceneIdx === 5) droop = lerp(0.65, 0, easeInOut(sceneProgress));
-      else droop = 0;
-
-      flowerXs.forEach((fx, idx) => {
-        const fy = 422 + (idx % 2) * 14;
-        ctx.save();
-        ctx.translate(fx, fy);
-        ctx.rotate(droop * 0.72);
-
-        ctx.strokeStyle = "#15803d";
-        ctx.lineWidth = 4;
+        // Tia sáng lấp lánh
+        const sparkle = 0.5 + 0.5 * Math.sin(t * 10);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${sparkle})`;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -34);
+        ctx.moveTo(-14, -4);
+        ctx.lineTo(-8, 2);
+        ctx.moveTo(14, -4);
+        ctx.lineTo(8, 2);
         ctx.stroke();
-
-        ctx.translate(0, -36);
-        for (let p = 0; p < 8; p++) {
-          ctx.save();
-          ctx.rotate((p * Math.PI) / 4);
-          ctx.fillStyle = p % 2 === 0 ? "#ffffff" : "#fef08a";
-          ctx.strokeStyle = "#ca8a04";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.ellipse(0, -10, 5.5, 9, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-        }
-        ctx.fillStyle = "#f59e0b";
-        ctx.beginPath();
-        ctx.arc(0, 0, 7, 0, Math.PI * 2);
-        ctx.fill();
-
         ctx.restore();
-      });
+      }
     }
 
-    function drawLeafCharacter(x, y, scale, action, facing, t) {
+    /**
+     * Vẽ Bé Na từ ảnh gửi kèm + tay chân chuyển động khớp theo từng hành động:
+     * pose: "wave" | "water" | "search" | "walk" | "pick" | "attach" | "rest"
+     */
+    function drawGirlAnimated(x, y, scale, pose, facing, t) {
       ctx.save();
 
-      if (y > 300) {
-        ctx.fillStyle = "rgba(22, 101, 52, 0.22)";
+      // Bóng đổ trên mặt đất
+      ctx.fillStyle = "rgba(15, 23, 42, 0.22)";
+      ctx.beginPath();
+      ctx.ellipse(x, y + 6, 36 * scale, 9 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      let hopY = 0;
+      let tilt = 0;
+      let squatY = 0;
+
+      if (pose === "wave") {
+        hopY = -Math.abs(Math.sin(t * 5)) * 8;
+        tilt = Math.sin(t * 4) * 0.06;
+      } else if (pose === "water") {
+        tilt = -0.08 + Math.sin(t * 3) * 0.03;
+      } else if (pose === "search" || pose === "pick" || pose === "attach") {
+        squatY = 16;
+        tilt = 0.14;
+      } else if (pose === "walk") {
+        hopY = -Math.abs(Math.sin(t * 7)) * 7;
+        tilt = Math.sin(t * 7) * 0.07;
+      } else if (pose === "rest") {
+        squatY = 10;
+        tilt = Math.sin(t * 2) * 0.025;
+      }
+
+      ctx.translate(x, y + hopY + squatY);
+      ctx.rotate(tilt);
+      ctx.scale(scale * facing, scale);
+
+      // Đôi chân bước / nhún chuyển động rõ ràng
+      const stride = pose === "walk" ? Math.sin(t * 7) * 14 : pose === "wave" ? Math.sin(t * 5) * 5 : 0;
+      const liftL = pose === "walk" ? Math.max(0, Math.cos(t * 7)) * 7 : 0;
+      const liftR = pose === "walk" ? Math.max(0, -Math.cos(t * 7)) * 7 : 0;
+      drawLimb(-18, -26, -22 + stride * 0.4, -10 - liftL * 0.4, -18 + stride, 2 - liftL, "#dc2626", 8, 7);
+      drawLimb(18, -26, 22 - stride * 0.4, -10 - liftR * 0.4, 18 - stride, 2 - liftR, "#dc2626", 8, 7);
+
+      // Thân Bé Na (ảnh nhân vật gửi lên)
+      const w = 138;
+      const h = 178;
+      if (assets.girl.ok && assets.girl.el) {
+        ctx.drawImage(assets.girl.el, -w / 2, -h + 8, w, h);
+      } else {
+        ctx.fillStyle = "#16a34a";
         ctx.beginPath();
-        ctx.ellipse(x, 408, 28 * scale, 7 * scale, 0, 0, Math.PI * 2);
+        ctx.roundRect(-34, -110, 68, 78, 18);
+        ctx.fill();
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.arc(0, -135, 34, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      let bounceY = 0;
+      // Cánh tay chuyển động theo hành động
+      const armColor = "#16a34a";
+      const handColor = "#fbcfe8";
+      if (pose === "wave") {
+        const wave = Math.sin(t * 10) * 16;
+        drawLimb(32, -88, 56, -112, 64, -134 + wave, armColor, 9, 6.5);
+        ctx.fillStyle = handColor;
+        ctx.beginPath();
+        ctx.arc(64, -134 + wave, 5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (pose === "water") {
+        // Tay phải cầm bình tưới nghiêng nhẹ
+        const pour = Math.sin(t * 3.5) * 0.12;
+        drawLimb(30, -86, 54, -78, 72, -74, armColor, 9, 6.5);
+        ctx.save();
+        ctx.translate(78, -76);
+        ctx.rotate(-0.35 + pour);
+        ctx.fillStyle = "#38bdf8";
+        ctx.strokeStyle = "#0369a1";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-12, -10, 24, 18, 5);
+        ctx.fill();
+        ctx.stroke();
+        // Vòi tưới
+        ctx.beginPath();
+        ctx.moveTo(10, -4);
+        ctx.lineTo(24, -14);
+        ctx.stroke();
+        // Tia nước
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.85)";
+        ctx.beginPath();
+        ctx.moveTo(25, -14);
+        ctx.lineTo(44, 6);
+        ctx.moveTo(25, -12);
+        ctx.lineTo(48, 14);
+        ctx.stroke();
+        ctx.restore();
+      } else if (pose === "search" || pose === "pick" || pose === "attach") {
+        const reach = Math.sin(t * 7) * 10;
+        drawLimb(30, -84, 52, -52, 66 + reach, -22, armColor, 9, 6.5);
+        drawLimb(-30, -84, -48, -54, -56 - reach * 0.6, -24, armColor, 9, 6.5);
+      } else if (pose === "walk") {
+        const swing = Math.sin(t * 7) * 14;
+        drawLimb(30, -86, 42, -62, 34 + swing, -44, armColor, 8.5, 6);
+        drawLimb(-30, -86, -42, -62, -34 - swing, -44, armColor, 8.5, 6);
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * Vẽ Chú Chó Xù từ ảnh gửi kèm + chuyển động đuôi vẫy, 4 chân chạy/đào đất/nhảy, tai và cổ bạc:
+     * action: "runJoy" | "sniff" | "confused" | "dig" | "jumpJoy" | "lieCalm"
+     */
+    function drawDogAnimated(x, y, scale, action, facing, t, hasCollar = true) {
+      ctx.save();
+
+      ctx.fillStyle = "rgba(15, 23, 42, 0.22)";
+      ctx.beginPath();
+      ctx.ellipse(x, y + 6, 44 * scale, 9 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      let jumpY = 0;
       let bodyTilt = 0;
-      if (action === "stretch") {
-        bounceY = -Math.abs(Math.sin(t * 4)) * 7;
-        bodyTilt = Math.sin(t * 3) * 0.08;
-      } else if (action === "walkWorried") {
-        bounceY = -Math.abs(Math.sin(t * 6)) * 5;
-        bodyTilt = Math.sin(t * 6) * 0.06;
-      } else if (action === "fly") {
-        bounceY = Math.sin(t * 5) * 6;
-        bodyTilt = 0.28;
-      } else if (action === "tapCloud") {
-        bounceY = Math.sin(t * 6) * 5;
-        bodyTilt = 0.16;
-      } else if (action === "celebrate") {
-        bounceY = -Math.abs(Math.sin(t * 6.5)) * 12;
-        bodyTilt = Math.sin(t * 6.5) * 0.1;
+      let lieOffsetY = 0;
+
+      if (action === "runJoy") {
+        jumpY = -Math.abs(Math.sin(t * 9)) * 12;
+        bodyTilt = Math.sin(t * 9) * 0.08;
+      } else if (action === "sniff") {
+        bodyTilt = 0.18 + Math.sin(t * 8) * 0.04;
+      } else if (action === "confused") {
+        bodyTilt = -0.06 + Math.sin(t * 4) * 0.05;
+      } else if (action === "dig") {
+        jumpY = -Math.abs(Math.sin(t * 10)) * 5;
+        bodyTilt = 0.22;
+      } else if (action === "jumpJoy") {
+        jumpY = -Math.abs(Math.sin(t * 8.5)) * 20;
+        bodyTilt = Math.sin(t * 8.5) * 0.12;
+      } else if (action === "lieCalm") {
+        lieOffsetY = 12;
+        bodyTilt = 0.03;
       }
 
-      ctx.translate(x, y + bounceY);
+      ctx.translate(x, y + jumpY + lieOffsetY);
       ctx.rotate(bodyTilt);
       ctx.scale(scale * facing, scale);
 
-      const limbColor = "#3f6212";
+      // Đuôi vẫy tít ở phía sau
+      const tailWag = Math.sin(t * (action === "lieCalm" ? 4 : 13)) * 18;
+      drawLimb(-44, -44, -66, -64, -74, -56 + tailWag, "#d99b66", 8, 7);
 
-      let leftKnee = { x: -15, y: 48 };
-      let leftFoot = { x: -16, y: 58 };
-      let rightKnee = { x: 15, y: 48 };
-      let rightFoot = { x: 16, y: 58 };
-
-      if (action === "walkWorried") {
-        const stride = Math.sin(t * 6) * 12;
-        const liftL = Math.max(0, Math.cos(t * 6)) * 6;
-        const liftR = Math.max(0, -Math.cos(t * 6)) * 6;
-        leftKnee = { x: -10 + stride * 0.5, y: 46 - liftL * 0.5 };
-        leftFoot = { x: -12 + stride, y: 58 - liftL };
-        rightKnee = { x: 10 - stride * 0.5, y: 46 - liftR * 0.5 };
-        rightFoot = { x: 12 - stride, y: 58 - liftR };
-      } else if (action === "fly") {
-        const kick = Math.sin(t * 9) * 8;
-        leftKnee = { x: -18, y: 44 + kick * 0.4 };
-        leftFoot = { x: -28, y: 54 + kick };
-        rightKnee = { x: 12, y: 47 - kick * 0.4 };
-        rightFoot = { x: 6, y: 59 - kick };
-      } else if (action === "celebrate") {
-        const hop = Math.sin(t * 6.5);
-        leftKnee = { x: -18, y: 45 - Math.max(0, hop) * 8 };
-        leftFoot = { x: -22, y: 56 - Math.max(0, hop) * 12 };
-        rightKnee = { x: 18, y: 45 - Math.max(0, -hop) * 8 };
-        rightFoot = { x: 22, y: 56 - Math.max(0, -hop) * 12 };
+      // 4 chân chạy / cào đất linh hoạt
+      const legPhase = t * 9;
+      if (action !== "lieCalm") {
+        const fSwing = action === "dig" ? Math.sin(t * 14) * 16 : Math.sin(legPhase) * 14;
+        const bSwing = action === "dig" ? Math.cos(t * 10) * 6 : -Math.sin(legPhase) * 14;
+        // Chân sau
+        drawLimb(-28, -28, -32 - bSwing * 0.5, -12, -26 - bSwing, 2, "#c28452", 8.5, 6.5);
+        // Chân trước
+        drawLimb(24, -28, 28 + fSwing * 0.5, -12, 32 + fSwing, 2, "#e5b887", 8.5, 6.5);
       }
 
-      drawLimb(-11, 38, leftKnee.x, leftKnee.y, leftFoot.x, leftFoot.y, limbColor, 4.8, 4.5);
-      drawLimb(11, 38, rightKnee.x, rightKnee.y, rightFoot.x, rightFoot.y, limbColor, 4.8, 4.5);
-
-      const leafGrad = ctx.createLinearGradient(0, -58, 0, 46);
-      leafGrad.addColorStop(0, "#a3e635");
-      leafGrad.addColorStop(1, "#4d7c0f");
-      ctx.fillStyle = leafGrad;
-      ctx.strokeStyle = "#365314";
-      ctx.lineWidth = 3.5;
-
-      ctx.beginPath();
-      ctx.moveTo(0, -58);
-      ctx.bezierCurveTo(46, -25, 44, 28, 0, 46);
-      ctx.bezierCurveTo(-44, 28, -46, -25, 0, -58);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.strokeStyle = "rgba(236, 252, 203, 0.55)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, -45);
-      ctx.lineTo(0, 36);
-      ctx.stroke();
-
-      let leftElbow = { x: -42, y: 2 };
-      let leftHand = { x: -50, y: -8 };
-      let rightElbow = { x: 42, y: 2 };
-      let rightHand = { x: 50, y: -8 };
-
-      if (action === "stretch") {
-        const wave = Math.sin(t * 5) * 6;
-        leftElbow = { x: -40, y: -14 };
-        leftHand = { x: -34, y: -36 + wave };
-        rightElbow = { x: 40, y: -14 };
-        rightHand = { x: 34, y: -36 - wave };
-      } else if (action === "walkWorried") {
-        leftElbow = { x: -44, y: 12 };
-        leftHand = { x: -30, y: 20 };
-        rightElbow = { x: 38, y: 6 };
-        rightHand = { x: 22, y: 2 + Math.sin(t * 4) * 2 };
-      } else if (action === "pointSky") {
-        leftElbow = { x: -42, y: 12 };
-        leftHand = { x: -34, y: 22 };
-        rightElbow = { x: 44, y: -16 };
-        rightHand = { x: 54, y: -42 + Math.sin(t * 6) * 4 };
-      } else if (action === "callWind") {
-        const wave = Math.sin(t * 10) * 14;
-        leftElbow = { x: -44, y: -10 };
-        leftHand = { x: -48 + wave * 0.5, y: -34 };
-        rightElbow = { x: 44, y: -10 };
-        rightHand = { x: 48 - wave * 0.5, y: -34 };
-      } else if (action === "fly") {
-        const flap = Math.sin(t * 8) * 10;
-        leftElbow = { x: -48, y: -4 + flap * 0.4 };
-        leftHand = { x: -64, y: -18 + flap };
-        rightElbow = { x: 48, y: -4 - flap * 0.4 };
-        rightHand = { x: 64, y: -18 - flap };
-      } else if (action === "tapCloud") {
-        const tap = Math.sin(t * 11) * 10;
-        leftElbow = { x: -42, y: 4 };
-        leftHand = { x: -52, y: -8 };
-        rightElbow = { x: 46, y: -6 };
-        rightHand = { x: 62 + tap, y: -12 };
-      } else if (action === "celebrate") {
-        const cheer = Math.sin(t * 9) * 12;
-        leftElbow = { x: -44, y: -12 };
-        leftHand = { x: -52, y: -32 + cheer };
-        rightElbow = { x: 44, y: -12 };
-        rightHand = { x: 52, y: -32 - cheer };
-      }
-
-      drawLimb(-30, 4, leftElbow.x, leftElbow.y, leftHand.x, leftHand.y, limbColor, 4.5, 4.5);
-      drawLimb(30, 4, rightElbow.x, rightElbow.y, rightHand.x, rightHand.y, limbColor, 4.5, 4.5);
-
-      ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
-      ctx.beginPath();
-      ctx.arc(-18, 6, 6, 0, Math.PI * 2);
-      ctx.arc(18, 6, 6, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#1e293b";
-      ctx.strokeStyle = "#1e293b";
-      ctx.lineWidth = 2.8;
-
-      if (action === "walkWorried" || action === "pointSky") {
-        const lookY = action === "pointSky" ? -6 : -3;
-        ctx.beginPath();
-        ctx.arc(-11, lookY, 4.5, 0, Math.PI * 2);
-        ctx.arc(11, lookY, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(-17, -13);
-        ctx.lineTo(-6, -9);
-        ctx.moveTo(17, -13);
-        ctx.lineTo(6, -9);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, 14, 5.5, Math.PI * 1.15, Math.PI * 1.85);
-        ctx.stroke();
-      } else if (action === "callWind") {
-        ctx.beginPath();
-        ctx.arc(-11, -3, 4.5, 0, Math.PI * 2);
-        ctx.arc(11, -3, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#fb7185";
-        ctx.beginPath();
-        ctx.arc(0, 11, 7.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+      // Thân chú chó Xù (ảnh nhân vật gửi lên)
+      const w = 132;
+      const h = 132;
+      if (assets.dog.ok && assets.dog.el) {
+        ctx.drawImage(assets.dog.el, -w / 2, -h + 8, w, h);
       } else {
+        ctx.fillStyle = "#e5b887";
         ctx.beginPath();
-        ctx.arc(-11, -3, 4.8, 0, Math.PI * 2);
-        ctx.arc(11, -3, 4.8, 0, Math.PI * 2);
+        ctx.ellipse(0, -48, 46, 32, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.beginPath();
+        ctx.arc(28, -76, 26, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
+      // Vòng cổ bạc có chuông nhỏ khi đang đeo
+      if (hasCollar) {
+        ctx.save();
+        ctx.translate(22, -52);
+        ctx.rotate(-0.35);
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 16, 0.1, 0.9 * Math.PI);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(4, 15, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Dấu hiệu sủa vui "Gâu!" khi tìm thấy hoặc ngơ ngác
+      if (action === "confused" || action === "dig" || action === "jumpJoy") {
+        const pulse = 0.75 + 0.25 * Math.sin(t * 10);
+        ctx.save();
+        ctx.scale(facing, 1);
+        ctx.globalAlpha = pulse;
         ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#0284c7";
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(-12.5, -4.5, 1.8, 0, Math.PI * 2);
-        ctx.arc(9.5, -4.5, 1.8, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#fb7185";
-        ctx.beginPath();
-        ctx.arc(0, 6, 8.5, 0, Math.PI);
-        ctx.closePath();
+        ctx.roundRect(38 * facing - 24, -126, 48, 24, 10);
         ctx.fill();
         ctx.stroke();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(action === "confused" ? "?" : "Gâu!", 38 * facing, -110);
+        ctx.restore();
       }
-
-      ctx.restore();
-    }
-
-    function drawCloudCharacter(x, y, scale, state, t) {
-      ctx.save();
-
-      let scaleModX = 1;
-      let scaleModY = 1;
-      let offsetY = 0;
-      if (state === "sleep") {
-        scaleModX = 1 + Math.sin(t * 2.2) * 0.035;
-        scaleModY = 1 - Math.sin(t * 2.2) * 0.035;
-      } else if (state === "startle") {
-        offsetY = -Math.abs(Math.sin(t * 6)) * 6;
-      }
-
-      ctx.translate(x, y + offsetY);
-      ctx.scale(scale * scaleModX, scale * scaleModY);
-
-      const isRain = state === "rain";
-      const isSleeping = state === "sleep";
-      const cloudFill = isRain ? "#e2e8f0" : "#ffffff";
-      const limbColor = "#64748b";
-
-      if (isSleeping) {
-        drawLimb(-22, 36, -34, 46, -24, 52, limbColor, 4.5, 5);
-        drawLimb(22, 36, 34, 46, 24, 52, limbColor, 4.5, 5);
-      } else {
-        const kick = Math.sin(t * 4) * 5;
-        drawLimb(-22, 38, -26, 50, -24 + kick, 60, limbColor, 4.5, 5);
-        drawLimb(22, 38, 26, 50, 24 - kick, 60, limbColor, 4.5, 5);
-      }
-
-      ctx.fillStyle = cloudFill;
-      ctx.beginPath();
-      ctx.arc(-45, 8, 30, 0, Math.PI * 2);
-      ctx.arc(45, 8, 30, 0, Math.PI * 2);
-      ctx.arc(-22, -16, 36, 0, Math.PI * 2);
-      ctx.arc(22, -16, 36, 0, Math.PI * 2);
-      ctx.arc(0, 12, 38, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#64748b";
-      ctx.lineWidth = 3.2;
-      ctx.beginPath();
-      ctx.arc(-45, 8, 30, Math.PI * 0.6, Math.PI * 1.65);
-      ctx.arc(-22, -16, 36, Math.PI * 0.95, Math.PI * 1.65);
-      ctx.arc(22, -16, 36, Math.PI * 1.35, Math.PI * 2.05);
-      ctx.arc(45, 8, 30, Math.PI * 1.35, Math.PI * 0.4);
-      ctx.stroke();
-
-      if (isSleeping) {
-        drawLimb(-52, 12, -38, 24, -14, 22, limbColor, 4.5, 5.5);
-        drawLimb(52, 12, 38, 24, 14, 22, limbColor, 4.5, 5.5);
-      } else if (state === "startle") {
-        const rub = Math.sin(t * 9) * 4;
-        drawLimb(-54, 8, -36, -6, -18 + rub, -2, limbColor, 4.5, 5.5);
-        drawLimb(54, 8, 42, -8, 26, -12 + rub, limbColor, 4.5, 5.5);
-      } else if (state === "rain") {
-        const sway = Math.sin(t * 5) * 6;
-        drawLimb(-56, 12, -72, 22, -78, 34 + sway, limbColor, 4.5, 5.5);
-        drawLimb(56, 12, 72, 22, 78, 34 - sway, limbColor, 4.5, 5.5);
-      } else {
-        const wave = Math.sin(t * 7) * 10;
-        drawLimb(-56, 10, -74, -4, -80, -20 + wave, limbColor, 4.5, 5.5);
-        drawLimb(56, 10, 72, 18, 66, 28, limbColor, 4.5, 5.5);
-      }
-
-      ctx.fillStyle = "rgba(244, 114, 182, 0.45)";
-      ctx.beginPath();
-      ctx.arc(-24, 10, 7, 0, Math.PI * 2);
-      ctx.arc(24, 10, 7, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#334155";
-      ctx.fillStyle = "#334155";
-      ctx.lineWidth = 2.8;
-
-      if (isSleeping) {
-        ctx.beginPath();
-        ctx.arc(-14, 2, 7, 0.1 * Math.PI, 0.9 * Math.PI);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(14, 2, 7, 0.1 * Math.PI, 0.9 * Math.PI);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, 12, 4, 0, Math.PI);
-        ctx.stroke();
-
-        ctx.fillStyle = "#0284c7";
-        ctx.font = "bold 18px sans-serif";
-        const zOffset = (t * 22) % 36;
-        ctx.fillText("z", 64, -14 - zOffset * 0.5);
-        ctx.font = "bold 23px sans-serif";
-        ctx.fillText("Z", 80, -28 - zOffset * 0.7);
-      } else if (state === "startle") {
-        ctx.beginPath();
-        ctx.arc(-14, 0, 6.5, 0, Math.PI * 2);
-        ctx.arc(14, 0, 6.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(-16, -2, 2.2, 0, Math.PI * 2);
-        ctx.arc(12, -2, 2.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#fb7185";
-        ctx.beginPath();
-        ctx.arc(0, 12, 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      } else {
-        ctx.beginPath();
-        ctx.arc(-14, 1, 5, 0, Math.PI * 2);
-        ctx.arc(14, 1, 5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(0, 10, 8, 0.1 * Math.PI, 0.9 * Math.PI);
-        ctx.stroke();
-      }
-
-      if (isRain) {
-        ctx.fillStyle = "#38bdf8";
-        rainDrops.forEach((drop) => {
-          const cycle = (t * 1.45 + drop.offset) % 1;
-          const rx = drop.xOffset * 0.72;
-          const ry = 46 + cycle * 255;
-          const alpha = 1 - cycle * 0.45;
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.beginPath();
-          ctx.ellipse(rx, ry, 3.5, 6.8, 0.12, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        });
-      }
-
-      ctx.restore();
-    }
-
-    function drawWindCharacter(x, y, scale, liftingLeaf, t, visibleAlpha = 1) {
-      if (visibleAlpha <= 0.02) return;
-      ctx.save();
-      ctx.globalAlpha = visibleAlpha;
-      ctx.translate(x, y + Math.sin(t * 3.5) * 7);
-      ctx.scale(scale, scale);
-
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 7;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-80, -18);
-      ctx.bezierCurveTo(-30, -45, 25, -42, 65, -16);
-      ctx.stroke();
-
-      ctx.strokeStyle = "#7dd3fc";
-      ctx.lineWidth = 5.5;
-      ctx.beginPath();
-      ctx.moveTo(-90, 18);
-      ctx.bezierCurveTo(-35, 38, 20, 36, 58, 14);
-      ctx.stroke();
-
-      const handWave = Math.sin(t * 6) * 8;
-      if (liftingLeaf) {
-        drawLimb(24, 6, 46, -4, 64, -18 + handWave * 0.4, "#0284c7", 4.5, 4.5);
-        drawLimb(16, 16, 42, 18, 60, 8 + handWave * 0.4, "#0284c7", 4.5, 4.5);
-      } else {
-        drawLimb(24, 4, 44, -14, 54, -30 + handWave, "#0284c7", 4.5, 4.5);
-        drawLimb(-14, 12, -32, 22, -44, 14 - handWave, "#0284c7", 4.5, 4.5);
-      }
-
-      ctx.fillStyle = "#e0f2fe";
-      ctx.strokeStyle = "#0284c7";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.arc(8, 0, 24, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#0369a1";
-      ctx.beginPath();
-      ctx.arc(0, -3, 3.5, 0, Math.PI * 2);
-      ctx.arc(16, -3, 3.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(8, 5, 7, 0.1 * Math.PI, 0.9 * Math.PI);
-      ctx.stroke();
 
       ctx.restore();
     }
 
     function renderFrame(t) {
       const clampedT = Math.max(0, Math.min(TOTAL_DURATION, t));
-      const { index: sceneIdx, progress: p } = getSceneInfo(clampedT);
+      const { index: sceneIdx, scene, progress: p } = getSceneInfo(clampedT);
       const ep = easeInOut(p);
 
-      drawBackground(clampedT, sceneIdx, p);
+      drawSceneBackground(scene, clampedT, sceneIdx, p);
 
-      let leafX = 430;
-      let leafY = 352;
-      let leafScale = 1.02;
-      let leafAction = "stretch";
-      let leafFacing = 1;
-
-      let cloudX = 640;
-      let cloudY = 132;
-      let cloudScale = 1.18;
-      let cloudState = "sleep";
-
-      let windX = 220;
-      let windY = 265;
-      let windLifting = false;
-      let windAlpha = 0;
+      let girlX = 390, girlY = 468, girlScale = 0.96, girlPose = "wave", girlFacing = 1;
+      let dogX = 535, dogY = 472, dogScale = 0.94, dogAction = "runJoy", dogFacing = 1, hasCollar = true;
 
       if (sceneIdx === 0) {
-        leafX = 430;
-        leafY = 352;
-        leafAction = "stretch";
-        leafFacing = 1;
-        cloudState = "sleep";
+        // Cảnh 1: Sáng sớm trong sân vườn - Bé Na vẫy tay, Xù chạy tung tăng
+        girlX = 385;
+        girlY = 468;
+        girlPose = "wave";
+        girlFacing = 1;
+
+        dogX = 505 + Math.sin(p * Math.PI * 2) * 85;
+        dogY = 472;
+        dogAction = "runJoy";
+        dogFacing = Math.cos(p * Math.PI * 2) >= 0 ? 1 : -1;
+        hasCollar = true;
       } else if (sceneIdx === 1) {
-        const walkWave = Math.sin(p * Math.PI * 2);
-        leafX = 430 + walkWave * 115;
-        leafY = 352;
-        leafAction = "walkWorried";
-        leafFacing = Math.cos(p * Math.PI * 2) >= 0 ? 1 : -1;
-        cloudState = "sleep";
+        // Cảnh 2: Bé Na tưới vườn, Xù đùa vui rồi tuột vòng cổ bạc
+        girlX = 365;
+        girlY = 468;
+        girlPose = "water";
+        girlFacing = 1;
+
+        dogX = lerp(520, 660, ep);
+        dogY = 472;
+        dogAction = p < 0.75 ? "runJoy" : "confused";
+        dogFacing = 1;
+        hasCollar = p < 0.65;
       } else if (sceneIdx === 2) {
-        leafX = 360;
-        leafY = 352;
-        leafAction = "pointSky";
-        leafFacing = 1;
-        cloudState = "sleep";
-        cloudX = 640 + Math.sin(clampedT * 1.2) * 14;
+        // Cảnh 3: Xù ngơ ngác, Bé Na quỳ xuống cùng tìm quanh sân
+        girlX = lerp(390, 520, ep);
+        girlY = 470;
+        girlPose = "search";
+        girlFacing = 1;
+
+        dogX = 635 + Math.sin(clampedT * 3) * 24;
+        dogY = 472;
+        dogAction = p < 0.45 ? "confused" : "sniff";
+        dogFacing = -1;
+        hasCollar = false;
       } else if (sceneIdx === 3) {
-        if (p < 0.28) {
-          const subP = p / 0.28;
-          leafX = 350;
-          leafY = 352;
-          leafAction = "callWind";
-          leafFacing = -1;
-          windAlpha = subP;
-          windX = lerp(90, 250, easeInOut(subP));
-          windY = 335;
-          windLifting = false;
-        } else {
-          const flyP = easeInOut((p - 0.28) / 0.72);
-          leafX = lerp(350, 535, flyP);
-          leafY = lerp(352, 152, flyP);
-          leafAction = "fly";
-          leafFacing = 1;
-          windAlpha = 1;
-          windX = lerp(250, 470, flyP);
-          windY = lerp(335, 170, flyP);
-          windLifting = true;
-        }
-        cloudState = "sleep";
+        // Cảnh 4: Ra đường lớn, Xù chạy trước đánh hơi, Bé Na bước theo
+        dogX = lerp(230, 645, ep);
+        dogY = 468;
+        dogAction = p < 0.65 ? "sniff" : "runJoy";
+        dogFacing = 1;
+        hasCollar = false;
+
+        girlX = lerp(130, 480, ep);
+        girlY = 466;
+        girlPose = "walk";
+        girlFacing = 1;
       } else if (sceneIdx === 4) {
-        windAlpha = Math.max(0, 1 - p * 2.2);
-        windX = 470;
-        windY = 170;
-        leafX = 532;
-        leafY = 152;
-        leafAction = p < 0.55 ? "tapCloud" : "celebrate";
-        leafFacing = 1;
-        cloudX = 655;
-        cloudY = 132;
-        cloudState = p < 0.32 ? "sleep" : "startle";
+        // Cảnh 5: Ở ngã tư, Xù cào chân tìm thấy vòng cổ bạc, Bé Na chạy tới nhặt
+        dogX = 615;
+        dogY = 468;
+        dogAction = "dig";
+        dogFacing = 1;
+        hasCollar = false;
+
+        girlX = lerp(340, 520, ep);
+        girlY = 466;
+        girlPose = p < 0.65 ? "walk" : "pick";
+        girlFacing = 1;
       } else if (sceneIdx === 5) {
-        leafX = lerp(532, 440, ep);
-        leafY = lerp(152, 352, ep);
-        leafAction = p < 0.45 ? "fly" : "celebrate";
-        leafFacing = 1;
-        cloudX = lerp(655, 480, ep);
-        cloudY = 124;
-        cloudState = "rain";
+        // Cảnh 6: Bé Na đeo lại vòng cổ bạc cho Xù, chuông reo leng keng rồi cùng bước về
+        if (p < 0.45) {
+          girlX = 485;
+          girlY = 466;
+          girlPose = "attach";
+          girlFacing = 1;
+          dogX = 585;
+          dogY = 468;
+          dogAction = "confused";
+          dogFacing = -1;
+          hasCollar = false;
+        } else {
+          const backP = (p - 0.45) / 0.55;
+          girlX = lerp(485, 240, easeInOut(backP));
+          girlY = 466;
+          girlPose = "walk";
+          girlFacing = -1;
+          dogX = lerp(585, 355, easeInOut(backP));
+          dogY = 468;
+          dogAction = "jumpJoy";
+          dogFacing = -1;
+          hasCollar = true;
+        }
       } else if (sceneIdx === 6) {
-        leafX = 440;
-        leafY = 352;
-        leafAction = "celebrate";
-        leafFacing = 1;
-        cloudX = 620;
-        cloudY = 126;
-        cloudState = "wave";
-        windAlpha = 0.92;
-        windX = 270 + Math.sin(clampedT * 2) * 20;
-        windY = 220;
-        windLifting = false;
+        // Cảnh 7: Về sân nhà lúc chiều dịu nhẹ, Xù nằm ngoan bên Bé Na
+        girlX = 390;
+        girlY = 468;
+        girlPose = "rest";
+        girlFacing = 1;
+
+        dogX = 520;
+        dogY = 472;
+        dogAction = "lieCalm";
+        dogFacing = -1;
+        hasCollar = true;
       }
 
-      drawCloudCharacter(cloudX, cloudY, cloudScale, cloudState, clampedT);
-      drawWindCharacter(windX, windY, 0.98, windLifting, clampedT, windAlpha);
-      drawLeafCharacter(leafX, leafY, leafScale, leafAction, leafFacing, clampedT);
+      drawDogAnimated(dogX, dogY, dogScale, dogAction, dogFacing, clampedT, hasCollar);
+      drawGirlAnimated(girlX, girlY, girlScale, girlPose, girlFacing, clampedT);
 
       timelineFill.style.width = `${(clampedT / TOTAL_DURATION) * 100}%`;
       timeLabel.textContent = `${formatTime(clampedT)} / ${formatTime(TOTAL_DURATION)}`;
@@ -1040,6 +857,10 @@
       if (isPlaying && sceneIdx !== lastSpokenIdx) {
         lastSpokenIdx = sceneIdx;
         speakScene(sceneIdx);
+      }
+      if (isPlaying && (sceneIdx === 4 || sceneIdx === 5) && clampedT - lastBellTime > 3.2) {
+        lastBellTime = clampedT;
+        playBellChime();
       }
     }
 
@@ -1063,9 +884,7 @@
       }
       lastTimestamp = timestamp;
       renderFrame(currentTime);
-      if (isPlaying) {
-        requestAnimationFrame(loop);
-      }
+      if (isPlaying) requestAnimationFrame(loop);
     }
 
     timelineBar.addEventListener("click", (e) => {
@@ -1094,7 +913,7 @@
         const { index: sceneIdx } = getSceneInfo(currentTime);
         lastSpokenIdx = sceneIdx;
         speakScene(sceneIdx);
-        statusText.textContent = "Đang phát hoạt hình cùng giọng đọc và nhạc nền...";
+        statusText.textContent = "Đang phát hoạt hình Bé Na & Chú Chó Xù...";
         requestAnimationFrame(loop);
       } else {
         stopBackgroundMusic();
@@ -1120,9 +939,8 @@
     btnVoice.addEventListener("click", () => {
       voiceEnabled = !voiceEnabled;
       btnVoice.textContent = voiceEnabled ? "🔊 Giọng đọc: Bật" : "🔇 Giọng đọc: Tắt";
-      if (!voiceEnabled) {
-        stopSpeech();
-      } else if (isPlaying) {
+      if (!voiceEnabled) stopSpeech();
+      else if (isPlaying) {
         const { index: sceneIdx } = getSceneInfo(currentTime);
         speakScene(sceneIdx);
       }
@@ -1131,14 +949,10 @@
     btnMusic.addEventListener("click", () => {
       musicEnabled = !musicEnabled;
       btnMusic.textContent = musicEnabled ? "🎵 Nhạc nền: Bật" : "🎵 Nhạc nền: Tắt";
-      if (!musicEnabled) {
-        stopBackgroundMusic();
-      } else if (isPlaying) {
-        startBackgroundMusic();
-      }
+      if (!musicEnabled) stopBackgroundMusic();
+      else if (isPlaying) startBackgroundMusic();
     });
 
-    // Tải file lời thoại chuẩn theo mốc thời gian từng cảnh để dùng với voice AI / CapCut
     btnScript.addEventListener("click", () => {
       const content = SCENES.map(
         (sc, i) => `[${formatTime(sc.start)} - ${formatTime(sc.end)}] ${sc.narration}`
@@ -1147,10 +961,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "loi_thoai_chiec_la_nho.txt";
+      a.download = "loi_thoai_be_na_va_cho_xu.txt";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
-      statusText.textContent = "Đã tải file loi_thoai_chiec_la_nho.txt để bạn ghép voice nếu cần.";
+      statusText.textContent = "Đã tải file lời thoại loi_thoai_be_na_va_cho_xu.txt.";
     });
 
     btnExport.addEventListener("click", () => {
@@ -1158,7 +972,6 @@
         statusText.textContent = "Trình duyệt này không hỗ trợ MediaRecorder.";
         return;
       }
-
       const candidates = [
         "video/mp4;codecs=avc1",
         "video/mp4",
@@ -1180,7 +993,6 @@
       btnPlayPause.disabled = true;
       btnRestart.disabled = true;
       btnExport.disabled = true;
-
       statusText.textContent = `Đang xuất video (${ext.toUpperCase()})...`;
 
       const stream = canvas.captureStream(FPS);
@@ -1196,18 +1008,17 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `chiec_la_nho_va_dam_may_ngu_quen.${ext}`;
+        a.download = `be_na_va_cho_xu.${ext}`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 2000);
 
         btnPlayPause.disabled = false;
         btnRestart.disabled = false;
         btnExport.disabled = false;
-        statusText.textContent = `Hoàn tất! Đã tải file chiec_la_nho_va_dam_may_ngu_quen.${ext}`;
+        statusText.textContent = `Hoàn tất! Đã tải file be_na_va_cho_xu.${ext}`;
       };
 
       recorder.start();
-
       let frameIdx = 0;
       const totalFrames = TOTAL_DURATION * FPS;
       const stepMs = 1000 / FPS;
@@ -1219,7 +1030,6 @@
         statusText.textContent = `Đang ghi video (${ext.toUpperCase()}): ${Math.round(
           (frameIdx / totalFrames) * 100
         )}%`;
-
         if (frameIdx >= totalFrames) {
           clearInterval(interval);
           recorder.stop();
