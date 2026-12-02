@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bóng Ma Trong Phòng Nhạc - Anime Trinh Thám</title>
+  <title>Bóng Ma Trong Phòng Nhạc - Anime Trinh Thám (Nâng Cấp Cử Động)</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -152,7 +152,7 @@
   <div class="header">
     <div class="title-group">
       <h1>🔍 BÓNG MA TRONG PHÒNG NHẠC</h1>
-      <p>Tập 1 • Tự động nạp 10 ảnh từ thư mục hiện tại + Âm thanh & Thuyết minh tiếng Việt</p>
+      <p>Tập 1 • Cử động cục bộ (nhịp thở, lắc lwm/đung đưa, tia sáng/lóe kính) + Âm thanh & Thuyết minh</p>
     </div>
     <div class="toolbar">
       <select id="aspectSelect" title="Tỷ lệ khung hình">
@@ -186,7 +186,7 @@
 
   <script>
     // =========================================================================
-    // 1. KỊCH BẢN 10 PHÂN CẢNH GẮN TRỰC TIẾP VỚI 10 FILE ẢNH CỦA BẠN
+    // 1. KỊCH BẢN 10 PHÂN CẢNH + CẤU HÌNH CỬ ĐỘNG CỤC BỘ (puppet)
     // =========================================================================
     const SCENES = [
       {
@@ -195,6 +195,7 @@
         image: "./hanh-lang.jpg",
         duration: 5.5,
         motion: "zoom-in",
+        puppet: { type: "sunbeam-drift" },
         filter: "sunset",
         sfx: "school-bell",
         speaker: "Dẫn truyện",
@@ -206,6 +207,7 @@
         image: "./bao.jpg",
         duration: 5.5,
         motion: "shake",
+        puppet: { type: "shiver-breathe", yRatio: 0.55, hRatio: 0.48 },
         filter: "warm",
         sfx: "eerie-piano",
         speaker: "Bảo",
@@ -217,6 +219,7 @@
         image: "./mai.jpg",
         duration: 4.5,
         motion: "pan-right",
+        puppet: { type: "breathe-sway", yRatio: 0.62, hRatio: 0.42 },
         filter: "cool",
         sfx: "flashlight",
         speaker: "Mai",
@@ -228,6 +231,7 @@
         image: "./minh.jpg",
         duration: 5.0,
         motion: "zoom-in",
+        puppet: { type: "glasses-glint", glintX: 0.48, glintY: 0.34 },
         filter: "clean",
         sfx: "glasses-glint",
         speaker: "Minh",
@@ -239,6 +243,7 @@
         image: "./3ban-tim-den-cua.jpg",
         duration: 6.0,
         motion: "zoom-out",
+        puppet: { type: "torch-sweep", torchX: 0.64, torchY: 0.42 },
         filter: "flashlight",
         sfx: "unlock-door",
         speaker: "Dẫn truyện",
@@ -250,6 +255,7 @@
         image: "./dan-piano.jpg",
         duration: 4.5,
         motion: "pan-left",
+        puppet: { type: "piano-pulse", xRatio: 0.44, yRatio: 0.56, wRatio: 0.48, hRatio: 0.36 },
         filter: "dust",
         sfx: "eerie-piano",
         speaker: "Dẫn truyện",
@@ -261,6 +267,7 @@
         image: "./meo-tren-dan-piano.jpg",
         duration: 5.5,
         motion: "zoom-in",
+        puppet: { type: "cat-paw-bell", bellX: 0.57, bellY: 0.54, pawX: 0.69, pawY: 0.53 },
         filter: "flashlight",
         sfx: "cat-bell",
         speaker: "Mai & Bảo",
@@ -272,6 +279,7 @@
         image: "./meo-muop.jpg",
         duration: 4.5,
         motion: "zoom-out",
+        puppet: { type: "cat-paw-bell", bellX: 0.55, bellY: 0.56, pawX: 0.51, pawY: 0.62 },
         filter: "cool",
         sfx: "heartbeat",
         speaker: "Minh",
@@ -283,6 +291,7 @@
         image: "./co-lan.jpg",
         duration: 6.0,
         motion: "zoom-in",
+        puppet: { type: "breathe-sway", yRatio: 0.45, hRatio: 0.55 },
         filter: "vintage",
         sfx: "paper-rustle",
         speaker: "Dẫn truyện",
@@ -294,6 +303,7 @@
         image: "./3ban-mo-hop.jpg",
         duration: 7.0,
         motion: "zoom-in-dramatic",
+        puppet: { type: "mystery-glint", glintX: 0.52, glintY: 0.65 },
         filter: "mystery",
         sfx: "plot-twist",
         speaker: "Cô Lan (Mật thư)",
@@ -301,7 +311,6 @@
       }
     ];
 
-    // Tính mốc thời gian bắt đầu/kết thúc cho từng cảnh
     let totalDuration = 0;
     SCENES.forEach(s => {
       s.start = totalDuration;
@@ -386,57 +395,49 @@
       initAudio();
 
       switch (type) {
-        case "school-bell": // Tiếng chuông tan học Westminster
+        case "school-bell":
           playTone(659.25, "sine", 0.0, 0.9, 0.22);
           playTone(523.25, "sine", 0.55, 0.9, 0.22);
           playTone(587.33, "sine", 1.1, 0.9, 0.22);
           playTone(392.00, "sine", 1.65, 1.5, 0.26);
           break;
-
-        case "eerie-piano": // Tiếng phím đàn dương cầm rùng rợn *tưng... tưng...*
+        case "eerie-piano":
           playTone(261.63, "triangle", 0.1, 1.3, 0.30);
           playTone(277.18, "sine", 0.9, 1.4, 0.28);
           playTone(246.94, "triangle", 1.8, 1.6, 0.26);
           break;
-
-        case "flashlight": // Tiếng bấm đèn pin *tách*
+        case "flashlight":
           playTone(1200, "square", 0.05, 0.06, 0.18, 400);
           playTone(1800, "square", 0.12, 0.05, 0.15, 600);
           break;
-
-        case "glasses-glint": // Âm thanh lóe sáng suy luận Conan
+        case "glasses-glint":
           playTone(1318.5, "sine", 0.05, 0.45, 0.22, 2637);
           playTone(1975.5, "sine", 0.15, 0.65, 0.18);
           break;
-
-        case "unlock-door": // Tiếng lách kẹp giấy & mở khóa *cạch*
+        case "unlock-door":
           playTone(900, "sawtooth", 0.2, 0.08, 0.15, 500);
           playTone(1100, "sawtooth", 0.6, 0.08, 0.15, 450);
           playTone(320, "square", 1.1, 0.18, 0.28, 110);
           break;
-
-        case "cat-bell": // Tiếng chuông đồng *leng keng* + tiếng phím đàn mèo giẫm
+        case "cat-bell":
           playTone(2489, "sine", 0.1, 0.7, 0.22);
           playTone(3136, "sine", 0.12, 0.6, 0.16);
           playTone(587.33, "triangle", 0.5, 0.6, 0.24);
           playTone(2489, "sine", 1.1, 0.8, 0.20);
           playTone(659.25, "triangle", 1.3, 0.7, 0.22);
           break;
-
-        case "heartbeat": // Tiếng tim đập hồi hộp
+        case "heartbeat":
           playTone(75, "sine", 0.1, 0.25, 0.45, 42);
           playTone(65, "sine", 0.35, 0.3, 0.35, 38);
           playTone(75, "sine", 1.1, 0.25, 0.45, 42);
           playTone(65, "sine", 1.35, 0.3, 0.35, 38);
           break;
-
-        case "paper-rustle": // Tiếng mở hộp & nhạc hoài cổ năm 1998
+        case "paper-rustle":
           playTone(523.25, "sine", 0.1, 0.8, 0.18);
           playTone(659.25, "sine", 0.5, 0.8, 0.18);
           playTone(783.99, "sine", 0.9, 1.2, 0.20);
           break;
-
-        case "plot-twist": // Hợp âm cú lật trinh thám kịch tính
+        case "plot-twist":
           playTone(110, "sawtooth", 0.05, 2.2, 0.24, 98);
           playTone(220, "triangle", 0.05, 2.2, 0.24);
           playTone(261.63, "sine", 0.08, 2.0, 0.20);
@@ -471,7 +472,7 @@
     }
 
     // =========================================================================
-    // 5. KẾT XUẤT KHUNG HÌNH ANIME & PHỤ ĐỀ TRÊN CANVAS
+    // 5. KẾT XUẤT KHUNG HÌNH + CỬ ĐỘNG CỤC BỘ TRÊN CANVAS
     // =========================================================================
     const canvas = document.getElementById("stage");
     const ctx = canvas.getContext("2d");
@@ -483,7 +484,7 @@
       return SCENES[SCENES.length - 1];
     }
 
-    function drawImageCover(img, x, y, w, h, scale = 1, offsetX = 0, offsetY = 0) {
+    function getCoverRect(img, x, y, w, h, scale = 1, offsetX = 0, offsetY = 0) {
       const imgRatio = img.width / img.height;
       const boxRatio = w / h;
       let drawW, drawH;
@@ -497,7 +498,124 @@
       }
       const dx = x + (w - drawW) / 2 + offsetX;
       const dy = y + (h - drawH) / 2 + offsetY;
-      ctx.drawImage(img, dx, dy, drawW, drawH);
+      return { dx, dy, drawW, drawH };
+    }
+
+    // Vẽ tia lóe sáng hình ngôi sao 4 cánh (dùng cho kính Minh / chuông / manh mối)
+    function drawStarSparkle(cx, cy, outerR, innerR, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, alpha);
+      ctx.fillStyle = "#fffbeb";
+      ctx.shadowColor = "#fde047";
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const angle = (i * Math.PI) / 4;
+        const px = cx + Math.cos(angle) * r;
+        const py = cy + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Áp dụng cử động cục bộ lên từng vùng ảnh
+    function renderLocalPuppetMotion(img, rect, puppet, localT, W, H) {
+      if (!puppet || !img) return;
+      const { dx, dy, drawW, drawH } = rect;
+
+      if (puppet.type === "breathe-sway" || puppet.type === "shiver-breathe") {
+        // Cắt vùng thân/người nhân vật để tạo nhịp thở và lắc lư nhẹ
+        const sy = dy + drawH * (puppet.yRatio || 0.5);
+        const sh = drawH * (puppet.hRatio || 0.45);
+        const swayX = puppet.type === "shiver-breathe"
+          ? Math.sin(localT * 32) * 3.5
+          : Math.sin(localT * 2.4) * 3.0;
+        const breatheScale = 1 + Math.sin(localT * 3.2) * 0.014;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(dx, sy, drawW, sh);
+        ctx.clip();
+
+        ctx.translate(dx + drawW * 0.5 + swayX, sy + sh * 0.85);
+        ctx.scale(breatheScale, breatheScale);
+        ctx.translate(-(dx + drawW * 0.5), -(sy + sh * 0.85));
+        ctx.drawImage(img, dx, dy, drawW, drawH);
+        ctx.restore();
+      } else if (puppet.type === "cat-paw-bell") {
+        // 1) Làm chuông đồng ở cổ mèo đung đưa qua lại
+        const bx = dx + drawW * (puppet.bellX || 0.56);
+        const by = dy + drawH * (puppet.bellY || 0.55);
+        const br = Math.min(drawW, drawH) * 0.075;
+        const swingAngle = Math.sin(localT * 6.5) * 0.24;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(bx, by + br * 0.2, br, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.translate(bx, by - br * 0.35);
+        ctx.rotate(swingAngle);
+        ctx.drawImage(img, -(bx - dx) - (dx - bx), -(by - br * 0.35 - dy) - (dy - (by - br * 0.35)), drawW, drawH);
+        ctx.restore();
+
+        // 2) Nhịp nhấn chân lên phím đàn + lóe sáng nhẹ quanh bàn chân/chuông
+        const pawPulse = 0.5 + 0.5 * Math.sin(localT * 5.0);
+        const px = dx + drawW * (puppet.pawX || 0.68);
+        const py = dy + drawH * (puppet.pawY || 0.53);
+        drawStarSparkle(bx + Math.sin(localT * 6.5) * 10, by + 6, 14 * pawPulse, 4 * pawPulse, pawPulse * 0.85);
+        drawStarSparkle(px, py, 10 * (1 - pawPulse * 0.4), 3, 0.55);
+      } else if (puppet.type === "glasses-glint") {
+        // Kính lóe sáng + nhịp thở nhẹ
+        const gx = dx + drawW * (puppet.glintX || 0.48);
+        const gy = dy + drawH * (puppet.glintY || 0.34);
+        const glintCycle = Math.pow(Math.max(0, Math.sin(localT * 2.1)), 6);
+        drawStarSparkle(gx, gy, 24 * glintCycle, 6 * glintCycle, glintCycle);
+      } else if (puppet.type === "torch-sweep") {
+        // Tia sáng đèn pin quét nhẹ qua khung cảnh
+        const tx = dx + drawW * (puppet.torchX || 0.64) + Math.sin(localT * 2.5) * 28;
+        const ty = dy + drawH * (puppet.torchY || 0.42) + Math.cos(localT * 1.9) * 14;
+        const beamGrad = ctx.createRadialGradient(tx, ty, 8, tx, ty, W * 0.28);
+        beamGrad.addColorStop(0, "rgba(255, 250, 210, 0.32)");
+        beamGrad.addColorStop(1, "rgba(255, 250, 210, 0)");
+        ctx.fillStyle = beamGrad;
+        ctx.fillRect(0, 0, W, H);
+      } else if (puppet.type === "piano-pulse") {
+        // Phím đàn rung/nhịp nhẹ theo tiếng nhạc ma quái
+        const px = dx + drawW * (puppet.xRatio || 0.44);
+        const py = dy + drawH * (puppet.yRatio || 0.56);
+        const pw = drawW * (puppet.wRatio || 0.48);
+        const ph = drawH * (puppet.hRatio || 0.36);
+        const tapOffset = Math.sin(localT * 7.5) * 2.2;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(px, py, pw, ph);
+        ctx.clip();
+        ctx.drawImage(img, dx, dy + tapOffset, drawW, drawH);
+        ctx.restore();
+      } else if (puppet.type === "mystery-glint") {
+        // Ánh sáng bí ẩn lóe lên trên chiếc hộp chứa mật thư
+        const mx = dx + drawW * (puppet.glintX || 0.52);
+        const my = dy + drawH * (puppet.glintY || 0.65);
+        const pulse = 0.5 + 0.5 * Math.sin(localT * 3.6);
+        drawStarSparkle(mx, my, 18 * pulse, 5 * pulse, pulse * 0.8);
+      } else if (puppet.type === "sunbeam-drift") {
+        // Vệt nắng chiều lay động nhẹ trên hành lang
+        ctx.save();
+        const shift = Math.sin(localT * 1.4) * 22;
+        const sunGrad = ctx.createLinearGradient(0, H * 0.1, W + shift, H * 0.85);
+        sunGrad.addColorStop(0, "rgba(251, 146, 60, 0.0)");
+        sunGrad.addColorStop(0.5, "rgba(251, 146, 60, 0.14)");
+        sunGrad.addColorStop(1, "rgba(251, 146, 60, 0.0)");
+        ctx.fillStyle = sunGrad;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
     }
 
     function wrapText(text, maxWidth) {
@@ -528,7 +646,6 @@
       ctx.fillStyle = "#06080d";
       ctx.fillRect(0, 0, W, H);
 
-      // Tính toán chuyển động camera theo từng cảnh
       let scale = 1.04;
       let ox = 0;
       let oy = 0;
@@ -553,9 +670,10 @@
 
       const img = loadedImages[scene.image];
       if (img) {
-        drawImageCover(img, 0, 0, W, H, scale, ox, oy);
+        const rect = getCoverRect(img, 0, 0, W, H, scale, ox, oy);
+        ctx.drawImage(img, rect.dx, rect.dy, rect.drawW, rect.drawH);
+        renderLocalPuppetMotion(img, rect, scene.puppet, localT, W, H);
       } else {
-        // Màn hình chờ nếu chưa có ảnh trong thư mục
         ctx.fillStyle = "#111827";
         ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = "#f59e0b";
@@ -567,7 +685,7 @@
         ctx.fillText("Hãy copy ảnh vào cùng thư mục với index.html", W / 2, H * 0.51);
       }
 
-      // Hiệu ứng ánh sáng điện ảnh theo không khí cảnh
+      // Lớp ánh sáng môi trường
       if (scene.filter === "flashlight") {
         const cx = W * (0.48 + Math.sin(localT * 2.2) * 0.06);
         const cy = H * (0.46 + Math.cos(localT * 1.7) * 0.04);
@@ -588,7 +706,7 @@
         ctx.fillRect(0, 0, W, H);
       }
 
-      // Hạt bụi bay lơ lửng trong phòng nhạc
+      // Hạt bụi trôi nhẹ
       ctx.fillStyle = "rgba(255, 245, 210, 0.38)";
       for (let i = 0; i < 18; i++) {
         const px = ((i * 97 + localT * (14 + (i % 5) * 4)) % W);
@@ -599,7 +717,7 @@
         ctx.fill();
       }
 
-      // Hiệu ứng chuyển cảnh mượt (Fade in / Fade out)
+      // Fade in/out giữa các cảnh
       let fadeAlpha = 0;
       if (localT < 0.35) fadeAlpha = 1 - localT / 0.35;
       else if (scene.duration - localT < 0.35) fadeAlpha = 1 - (scene.duration - localT) / 0.35;
@@ -608,18 +726,18 @@
         ctx.fillRect(0, 0, W, H);
       }
 
-      // Nhãn tập phim góc trên trái
+      // Nhãn tập & cảnh
       ctx.textAlign = "left";
       const badgePad = Math.round(W * 0.026);
       ctx.fillStyle = "rgba(11, 14, 20, 0.68)";
       ctx.beginPath();
-      ctx.roundRect(badgePad, badgePad, W * 0.44, Math.round(H * 0.036), 8);
+      ctx.roundRect(badgePad, badgePad, W * 0.46, Math.round(H * 0.036), 8);
       ctx.fill();
       ctx.fillStyle = "#fbbf24";
       ctx.font = `bold ${Math.round(W * 0.024)}px sans-serif`;
       ctx.fillText(`TẬP 1 • ${scene.title.toUpperCase()}`, badgePad + 12, badgePad + Math.round(H * 0.024));
 
-      // Khung phụ đề điện ảnh phía dưới
+      // Phụ đề
       const subFontSize = Math.round(W * 0.031);
       ctx.font = `600 ${subFontSize}px 'Segoe UI', sans-serif`;
       const maxTextW = W * 0.84;
@@ -638,12 +756,10 @@
       ctx.fill();
       ctx.stroke();
 
-      // Tên nhân vật đang nói
       ctx.fillStyle = "#38bdf8";
       ctx.font = `bold ${Math.round(subFontSize * 0.82)}px sans-serif`;
       ctx.fillText(`▸ ${scene.speaker}`, boxX + 20, boxY + subFontSize * 0.95);
 
-      // Nội dung lời thoại
       ctx.fillStyle = "#f8fafc";
       ctx.font = `600 ${subFontSize}px 'Segoe UI', sans-serif`;
       lines.forEach((line, idx) => {
@@ -671,7 +787,6 @@
 
     scrubber.max = totalDuration;
 
-    // Tạo các nút chuyển nhanh từng cảnh
     SCENES.forEach(scene => {
       const chip = document.createElement("button");
       chip.className = "scene-chip";
@@ -794,7 +909,6 @@
       btnSfx.textContent = sfxEnabled ? "🔊 Hiệu ứng âm thanh: BẬT" : "🔈 Hiệu ứng âm thanh: TẮT";
     };
 
-    // Xuất video trực tiếp ra file .webm
     btnExport.onclick = () => {
       initAudio();
       const canvasStream = canvas.captureStream(30);
@@ -832,7 +946,6 @@
       }, 250);
     };
 
-    // Phím tắt điều khiển
     window.addEventListener("keydown", e => {
       if (e.code === "Space") {
         e.preventDefault();
@@ -846,7 +959,6 @@
       }
     });
 
-    // Hiển thị khung hình đầu tiên ngay khi mở trang
     updateUI();
     renderFrame(0);
   </script>
